@@ -284,6 +284,33 @@ const RENDERER = {
  * contains are the ones that were <br> in the source. Several entries are a bold
  * title, a line break, then a date, and collapsing that to a space runs them
  * together. */
+/* The one way a post carries a live figure: `figure: <name>` in the front matter
+ * names blog/media/<slug>/<name>.js and <name>.css, and a line `[[figure]]` in
+ * the body marks where it goes. Raw HTML stays escaped (see html() above); the
+ * page only gains a same-origin script and stylesheet from the post's own media
+ * folder, so CSP script-src 'self' still covers it on Pages and Netlify and the
+ * mirrors run nothing they would not already run from this site. Without the
+ * script (feeds, text browsers) the figure shows the post's image. */
+let FIGURE_POST = null;
+const FIGURE = {
+    name: "postFigure",
+    level: "block",
+    start(src) { return src.indexOf("[[figure]]"); },
+    tokenizer(src) {
+        const m = /^\[\[figure\]\][ \t]*(?:\n|$)/.exec(src);
+        return m ? { type: "postFigure", raw: m[0] } : undefined;
+    },
+    renderer() {
+        const post = FIGURE_POST;
+        if (!post || !post.figure) throw new Error(`build-blog: ${post ? post.file : "?"} uses [[figure]] without a figure: front-matter key`);
+        post.figureUsed = true;
+        const still = post.image
+            ? `<img src="${esc(post.image)}" alt="${esc(post.image_alt || "")}" width="${post.imageSize.w}" height="${post.imageSize.h}" decoding="async" />`
+            : "";
+        return `<figure class="post-figure" data-post-figure>${still}</figure>\n`;
+    },
+};
+
 /* A term a reader can open: `[[term::what it means]]` in a post.
  *
  * The explanation is written into the page in parentheses after the term, so it
@@ -310,7 +337,7 @@ const GLOSS = {
     },
 };
 
-marked.use({ renderer: RENDERER, extensions: [GLOSS], gfm: true, breaks: true, async: false });
+marked.use({ renderer: RENDERER, extensions: [GLOSS, FIGURE], gfm: true, breaks: true, async: false });
 
 /* ------------------------------------------------------------------ */
 /* page templates                                                       */
@@ -338,7 +365,7 @@ const FOOTER = `        <footer class="site-footer">
             </nav>
         </footer>`;
 
-function head({ title, description, url, image, imageAlt, author, extraLinks = "", read = false, gloss = false }) {
+function head({ title, description, url, image, imageAlt, author, extraLinks = "", read = false, gloss = false, figure = null }) {
     const img = image ? SITE + image : `${SITE}/og.png`;
     const alt = imageAlt || "TheBenMeadows · thebenmeadows.com";
     /* The index has no single author; a post does, and it is whoever wrote that
@@ -389,7 +416,7 @@ ${extraLinks}
         />
         <link rel="stylesheet" href="/output.css" />
         <script src="/theme.js"></script>
-        <script src="/search.js" defer></script>${gloss ? `\n        <script src="/gloss.js" defer></script>` : ""}
+        <script src="/search.js" defer></script>${gloss ? `\n        <script src="/gloss.js" defer></script>` : ""}${figure ? `\n        <link rel="stylesheet" href="${figure}.css" />\n        <script src="${figure}.js" defer></script>` : ""}
     </head>
     <body id="top" class="bg-black${read ? " read" : ""}">
         <header class="running-head">
@@ -526,6 +553,7 @@ ${post.seeAlso.map((r) =>
     return head({
         read: true,
         gloss: post.html.includes('class="gloss"'),
+        figure: post.figure ? `/blog/media/${post.slug}/${post.figure}` : null,
         title: `${post.title} · TheBenMeadows`,
         description: post.description,
         url: post.url,
@@ -698,6 +726,17 @@ if (!files.length) throw new Error("build-blog: no posts in blog/posts/");
 const posts = files.map((file) => {
     const { meta, body } = frontMatter(readFileSync(join(POSTS, file), "utf8"), file);
     const slug = file.replace(/\.md$/, "");
+    if (meta.figure !== undefined) {
+        if (!/^[a-z0-9][a-z0-9-]*$/.test(meta.figure)) throw new Error(`build-blog: ${file} figure must be a bare name like "figure"`);
+        for (const ext of ["js", "css"]) {
+            if (!existsSync(join(ROOT, "blog", "media", slug, `${meta.figure}.${ext}`)))
+                throw new Error(`build-blog: ${file} figure: blog/media/${slug}/${meta.figure}.${ext} not found`);
+        }
+    }
+    FIGURE_POST = { ...meta, file, imageSize: meta.image ? imageSize(meta.image) : null };
+    const html = indentOutsidePre(marked.parse(body), "            ");
+    if (meta.figure && !FIGURE_POST.figureUsed) throw new Error(`build-blog: ${file} sets figure: but has no [[figure]] line`);
+    FIGURE_POST = null;
     return {
         ...meta,
         tags: meta.tags ?? [],
@@ -706,7 +745,7 @@ const posts = files.map((file) => {
         slug,
         url: `/blog/${slug}/`,
         markdown: body,
-        html: indentOutsidePre(marked.parse(body), "            "),
+        html,
         imageSize: meta.image ? imageSize(meta.image) : null,
     };
 });
