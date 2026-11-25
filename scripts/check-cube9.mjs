@@ -33,7 +33,7 @@ for (let s = 1; s <= 300; s++) {
   const P = finish(s);
   const m = closest(P).m;
   mins.push(m);
-  if (m > 0.86) { reached += 1; if (isOptimal(P)) optimal += 1; }
+  if (m > 0.86) { reached += 1; if (isOptimal(P)) optimal += 1; if (m < 0.865 || m > Math.sqrt(3) / 2 + 1e-9) fails.push(`start ${s} reached ${m}, outside 0.865 to sqrt(3)/2`); }
 }
 mins.sort((a, b) => a - b);
 const median = (mins[149] + mins[150]) / 2;
@@ -46,7 +46,7 @@ expect(demo.join() === "0.720,0.707,0.866", `starts 12-14 give 0.720, 0.707, 0.8
 
 // The post states exactly these figures.
 const post = readFileSync(POST, "utf8");
-for (const s of ["300 random starts", "72 of them", "all 72", "other 228", "0.720 and 0.707", "starts 12, 13 and 14", "about 0.866", "about 0.707", "about 0.72 apart", "600 small moves", "13th power"]) {
+for (const s of ["300 random starts", "In 72 of them", "within 0.01 of the corners and the centre", "between 0.865 and 0.866 apart", "other 228", "0.720, 0.707 and 0.866", "starts 12, 13 and 14", "about 0.866", "about 0.707", "about 0.72 apart", "each of 600 steps", "13th power"]) {
   expect(post.includes(s), `post says "${s}"`);
 }
 expect(300 - 72 === 228, "228 = 300 - 72");
@@ -55,12 +55,12 @@ expect(300 - 72 === 228, "228 = 300 - 72");
 // cells.csv and README at commit 46ff715 (2026-11-21, version 1.6); this build cannot
 // reach that repository, so it checks the post against the snapshot and the snapshot's
 // own arithmetic. Update both together when the post is updated to a later version.
-const PR = { files: 7620, tables: 9, accepted: 6377, pending: 457, notListed: 786, certified: 2489, replaced: 1387, current: 1102, scuMax: 981 };
+const PR = { files: 7620, tables: 9, accepted: 6377, pending: 457, notListed: 786, certified: 2489, replaced: 1387, current: 1102 };
 expect(PR.accepted + PR.pending + PR.notListed === PR.files, "accepted + pending + not listed = files");
 expect(PR.certified - PR.replaced === PR.current, "certificates for current files = certified - replaced");
 const n = (v) => v.toLocaleString("en-US");
-for (const s of [`holds ${n(PR.files)} files`, "nine public record tables", `${n(PR.accepted)} files are accepted`, `${PR.pending} are pending`, `${PR.notListed} are not listed`,
-                 `certificates for ${n(PR.certified)} cells`, `${n(PR.current)} of them`, `other ${n(PR.replaced)} files`, `is ${PR.scuMax} spheres`, "As of version 1.6",
+for (const s of [`holds ${n(PR.files)} arrangement files`, "nine public record tables", `${n(PR.accepted)} files are accepted`, `${PR.pending} are pending`, `${PR.notListed} are not listed`,
+                 `certificates for ${n(PR.certified)} [[cells`, `${n(PR.current)} of them`, `other ${n(PR.replaced)} files`, "As of version 1.6", "Version 1.6 of",
                  "2, 3, 4, 5, 6, 8, 9 and 10 points", "best distance, 3/4"]) {
   expect(post.includes(s), `post says "${s}"`);
 }

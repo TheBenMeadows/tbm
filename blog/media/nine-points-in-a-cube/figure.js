@@ -139,7 +139,7 @@
     },
     {
       key: "halves",
-      text: "Cut the cube into eight half-cubes. With nine points and eight half-cubes, two points share one. Here is where the first search stopped, with that half-cube outlined.",
+      text: "Cut the cube into eight half-cubes; a point on a cut counts for one side. With nine points and eight half-cubes, two points share one. Here is where the first search stopped, with that half-cube outlined.",
       draw(g) {
         cube(g);
         const [i, j] = pigeonPair(STALLED);
@@ -150,7 +150,7 @@
     },
     {
       key: "diagonal",
-      text: `Two points in a half-cube are at most its diagonal apart, ${fmt(R3)}. If every pair is at least that far apart, the two that share a half-cube sit on its opposite corners, exactly ${fmt(R3)} apart.`,
+      text: `Two points in a half-cube are at most its diagonal apart, √3/2 (about ${fmt(R3)}). If every pair is at least √3/2 apart, the two that share a half-cube sit on its opposite corners.`,
       draw(g) {
         cube(g);
         halfCube(g, FRONT);
@@ -175,7 +175,7 @@
     },
     {
       key: "faces",
-      text: "That holds at all eight corners. If the centre is not one of the points, then at each corner one point is the centre of a face through it. A face touches four corners, so at least two face centres are points.",
+      text: "The mirror image of the nine points is again nine points that far apart, so the same holds at all eight corners. If the centre is not one of the points, then at each corner one point is the centre of a face through it. One face centre serves four corners, so at least two are points.",
       draw(g) {
         cube(g);
         FACE_CENTRES.forEach((p) => dot(g, p, "c9-ink", 3.6));
@@ -183,7 +183,7 @@
     },
     {
       key: "two-faces",
-      text: `Two neighbouring face centres are only ${fmt(Math.SQRT1_2)} apart, too close. Two opposite ones, in blue, leave the other seven points only the four edge midpoints between them, so two of the seven would be the same point.`,
+      text: `Two neighbouring face centres are √2/2 apart (about ${fmt(Math.SQRT1_2)}), too close. Two opposite ones, in blue, leave any other point only the middles of the four edges between them: four places for seven points.`,
       draw(g) {
         cube(g);
         const k = 0;
@@ -196,7 +196,7 @@
     },
     {
       key: "centre",
-      text: `So the centre is one of the nine. Every other point of the cube is within ${fmt(R3)} of the centre, and only the corners are that far. The other eight points are the corners.`,
+      text: "So the centre is one of the nine. Every point of the cube is at most √3/2 from the centre, and only the corners are exactly that far. The other eight points are the corners.",
       draw(g) {
         cube(g);
         CORNERS.forEach((p) => line(g, CENTRE, p, "c9-thin"));
@@ -206,7 +206,7 @@
     },
     {
       key: "lean",
-      text: "That is the only arrangement. Lean checks every step of this argument; the theorem is isUniqueMaxMinDist_nine.",
+      text: "Only the centre and the eight corners reach √3/2. Lean checks a proof of that statement; the theorem is isUniqueMaxMinDist_nine.",
       draw(g) {
         cube(g);
         CORNERS.forEach((p) => dot(g, p, "c9-ink"));

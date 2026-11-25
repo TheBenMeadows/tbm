@@ -20,3 +20,4 @@ html.light .c9-ink { fill: #000; }
 html.light .c9-accent { fill: #2747c4; }
 html.light .c9-accent-line, html.light .c9-box { stroke: #2747c4; }
 html.light .c9-nav:hover, html.light .c9-run:hover { color: #000; }
+@media (max-width: 22rem) { .c9-text { height: 13.5em; } }

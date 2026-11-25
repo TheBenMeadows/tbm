@@ -6,45 +6,45 @@ related: [/papers/]
 image: /blog/media/nine-points-in-a-cube/still.webp
 figure: figure
 image_alt: "A cube drawn in thin gray lines, with a dot at each of its eight corners and one at its centre."
-description: "The packing-records repository holds 7,620 arrangements that beat entries in nine public record tables, and none of them is known to be the best possible. What a search, a checker, a keeper and a Lean certificate each establish, and what it takes to prove an arrangement is the best, shown on nine points in a cube."
+description: "The packing-records repository holds 7,620 arrangements that beat entries in nine public record tables, and none of the checks on them proves one is the best possible. What a search, a checker, a keeper and a Lean certificate each establish, and what it takes to prove an arrangement is the best, shown on nine points in a cube."
 ---
 
-[packing-records](https://github.com/TheBenMeadows/packing-records) holds 7,620 files. Each one is an arrangement (points on a sphere, balls in a ball, spheres in a cube, subspaces) that beats the entry in one of nine public record tables, and all of them came out of numerical searches. None of them is known to be the best possible. The smallest case where I can show both sides of that gap is nine points in a cube, which is what the figure steps through.
+Version 1.6 of [packing-records](https://github.com/TheBenMeadows/packing-records) holds 7,620 arrangement files, one for each table row it covers (points on a sphere, balls in a ball, spheres in a cube, subspaces). Each came out of a numerical search, some of them started from an arrangement already posted for that row, and each beat the entry that one of nine public record tables listed when it was checked. None of the checks on these files proves that an arrangement is the best possible. The repository does have a few cases where that is proved, and the largest one where the best arrangement is also proved to be the only one is nine points in a cube: place nine points in a cube with sides of length 1 so that the closest two are as far apart as possible. The figure steps through it.
 
 [[figure]]
 
 ## What a file shows
 
-As of version 1.6 there are four things that can be said about a file, and they all say the same kind of thing:
+As of version 1.6 there are four things on record about a file:
 
 1) The search found it.
-2) The checker in the repository recomputes its value in exact rational arithmetic and compares it with the table.
-3) The table's keeper has it: 6,377 files are accepted (the keeper lists the file or the keeper's server accepted it), 457 are pending, and 786 are not listed, because the keeper's table now holds an equal or better value.
-4) [[Lean::a programming language and proof assistant, where a proof is a program that the computer checks line by line]] has a certificate for it. There are certificates for 2,489 cells, and 1,102 of them are for the file that is in the repository now (the other 1,387 files have been replaced by better ones since).
+2) The checker in the repository recomputes its value and compares it with a saved copy of the table. It uses exact rational arithmetic for the distance tables. The harmonic energy table needs a real power, so there it uses 60 significant digits.
+3) What the table's keeper did with it: 6,377 files are accepted (the keeper lists the file or the keeper's test server accepted it), 457 are pending, and 786 are not listed, because the keeper's table now holds an equal or better value.
+4) For some files, a certificate in [[Lean::a programming language and proof assistant, where a proof is a program that the computer checks line by line]]: Lean has checked that an arrangement with that value exists. There are certificates for 2,489 [[cells::a cell is one row of one table]], and 1,102 of them are for the file that is in the repository now (the other 1,387 files have been replaced by better ones since).
 
-Every one of these says an arrangement this good exists. None says a better one does not. The tables are lists of the best arrangement anyone has found, and the repository's rules leave out the rows a table marks as proven optimal.
+None of these rules out a better arrangement. The tables list the best values their keepers have. Three of them mark the rows where the best is proved, and the repository's rules leave those rows out.
 
 ## The search
 
-The first step of the figure is a small version of one of the searches behind the repository (Riesz-energy relaxation from random starts): every point pushes every other point away with a force that grows very fast as they get close (the inverse 13th power of the distance), each point moves a little along its total push, and points that would leave the cube stop at its wall. It runs 600 small moves from a random start.
+The first step of the figure is a small version of one of the searches behind the repository (Riesz-energy relaxation from random starts): every pair of points pushes apart with a force that grows very fast as they get close (the inverse 13th power of the distance). At each of 600 steps, every point moves one fixed small step in the direction of its total push, and a coordinate that would leave the cube is set back to the wall.
 
-I ran it from 300 random starts. 72 of them ended with the closest two points 0.866 apart, and all 72 ended at the same arrangement, the corners and the centre. The other 228 stopped at arrangements where the closest two points are nearer, about 0.72 apart in the typical run. The figure runs starts 12, 13 and 14 of that list, so the first two stop short (0.720 and 0.707) and the third finds it.
+I ran it from 300 random starts. In 72 of them the nine points ended within 0.01 of the corners and the centre, with the closest two between 0.865 and 0.866 apart (the search stops a little short of the exact arrangement). The other 228 stopped at arrangements where the closest two points are nearer, about 0.72 apart in the typical run. The figure runs starts 12, 13 and 14 of that list, which end at 0.720, 0.707 and 0.866.
 
-A search like this is evidence, not a proof. It says the corners and the centre are hard to beat, not that nothing beats them, and nothing about whether a different arrangement ties. Here the 228 stalled runs are easy to spot, because I know the answer. In the tables I do not, so a file in the repository may be one of the 72 or one of the 228.
+I do not need a proof to see that the 228 runs fell short. One better run shows that. What the 300 runs cannot tell me is whether anything beats the best of them, or ties it with a different arrangement. A record file leaves the same question open.
 
 ## The argument
 
-The figure walks through it:
+Suppose nine points in the cube are all at least √3/2 (about 0.866) apart.
 
-1) Cut the cube into eight [[half-cubes::the eight smaller cubes with sides of length 1/2 that you get by cutting the cube in half three ways]]. With nine points and eight half-cubes, two points share one.
-2) Two points in the same half-cube are at most its diagonal apart, √3/2 (about 0.866). If every pair is at least √3/2 apart, those two are exactly √3/2 apart, on opposite corners of the half-cube.
-3) Reflecting the cube gives such a pair in the half-cube at every corner.
+1) Cut the cube into eight [[half-cubes::the eight smaller cubes with sides of length 1/2 that you get by cutting the cube in half three ways]], and give each point one of them: a coordinate of exactly 1/2 counts as the low side. With nine points and eight half-cubes, two points share one.
+2) Two points in the same half-cube are at most its diagonal apart, √3/2. So those two are exactly √3/2 apart, which means they differ by 1/2 in every coordinate. Two coordinates on the high side (above 1/2 and at most 1) differ by less than 1/2, so the pair is in the half-cube at the corner (0, 0, 0), on opposite corners of it.
+3) The mirror image of the nine points in any of the cube's three middle planes is again nine points at least √3/2 apart, so steps 1 and 2 apply to it too. Mirroring back, the half-cube at every corner of the cube holds such a pair.
 4) A half-cube has four diagonals. One goes from a corner of the cube to its centre, and the other three each join the middle of an edge to the centre of a face.
-5) If the centre is not one of the nine points, then at every corner one point is the centre of a face through that corner. A face touches four corners, so at least two face centres are points. Two neighbouring face centres are √2/2 (about 0.707) apart, which is too close. Two opposite face centres leave the other seven points only the midpoints of the four edges between those faces, so two of the seven would have to be the same point.
-6) So the centre is one of the points. Every other point of the cube is within √3/2 of the centre, and only the corners are exactly that far, so the other eight points are the eight corners.
+5) If the centre is not one of the nine points, then at every corner one point is the centre of a face through that corner. One face centre serves only the four corners of its face, so at least two face centres are points. Two neighbouring face centres are √2/2 (about 0.707) apart, which is too close. Take two opposite ones as the centres of the floor and the ceiling. Any other point is at most 1/2 above or below the nearer of the two, and at most 1/2 away from it in each sideways direction, so to be √3/2 from it the point has to be exactly 1/2 away in all three: halfway up one of the four vertical edges. That leaves four places for the other seven points, and two points in the same place are not √3/2 apart.
+6) So the centre is one of the points. Every point of the cube is at most √3/2 from the centre, and only the corners are exactly that far, so the other eight points are the eight corners. That arrangement does work: each corner is √3/2 from the centre, and two corners are at least 1 apart.
 
 ## The proof
 
 I had this checked in Lean. The theorem is `isUniqueMaxMinDist_nine` in [Cube9Unique.lean](https://github.com/TheBenMeadows/packing-records/blob/main/lean/Packing/Cube9Unique.lean). It states that nine points in the unit cube that are all at least √3/2 apart are the centre and the eight corners, and its proof follows the six steps above through the lemmas `pair_low`, `pair_at`, `face_at`, `no_two_faces` and `exists_centre`. It uses only Lean's three standard axioms.
 
-The repository has proofs of this kind for 2, 3, 4, 5, 6, 8, 9 and 10 points in a cube. For 10 points Lean has the best distance, 3/4, and not yet that only one arrangement reaches it. The largest spheres-in-a-cube row with a file in the repository is 981 spheres.
+The repository has proofs of this kind for 2, 3, 4, 5, 6, 8, 9 and 10 points in a cube. For 10 points Lean has the best distance, 3/4, and not yet that only one arrangement reaches it.
