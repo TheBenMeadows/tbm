@@ -50,6 +50,20 @@ for (const s of ["300 random starts", "72 of them", "all 72", "other 228", "0.72
   expect(post.includes(s), `post says "${s}"`);
 }
 expect(300 - 72 === 228, "228 = 300 - 72");
+
+// Figures about the packing-records repository. They are a snapshot, read from its
+// cells.csv and README at commit 46ff715 (2026-11-21, version 1.6); this build cannot
+// reach that repository, so it checks the post against the snapshot and the snapshot's
+// own arithmetic. Update both together when the post is updated to a later version.
+const PR = { files: 7620, tables: 9, accepted: 6377, pending: 457, notListed: 786, certified: 2489, replaced: 1387, current: 1102, scuMax: 981 };
+expect(PR.accepted + PR.pending + PR.notListed === PR.files, "accepted + pending + not listed = files");
+expect(PR.certified - PR.replaced === PR.current, "certificates for current files = certified - replaced");
+const n = (v) => v.toLocaleString("en-US");
+for (const s of [`holds ${n(PR.files)} files`, "nine public record tables", `${n(PR.accepted)} files are accepted`, `${PR.pending} are pending`, `${PR.notListed} are not listed`,
+                 `certificates for ${n(PR.certified)} cells`, `${n(PR.current)} of them`, `other ${n(PR.replaced)} files`, `is ${PR.scuMax} spheres`, "As of version 1.6",
+                 "2, 3, 4, 5, 6, 8, 9 and 10 points", "best distance, 3/4"]) {
+  expect(post.includes(s), `post says "${s}"`);
+}
 expect(/1 \/ Math\.pow\(r, 14\)/.test(readFileSync(FIG, "utf8")), "force is d / r^14, magnitude 1/r^13");
 expect(sandbox.window.cube9Search.ITERS === 600, "600 iterations");
 
