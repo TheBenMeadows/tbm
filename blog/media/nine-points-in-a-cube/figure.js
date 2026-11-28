@@ -139,7 +139,7 @@
     },
     {
       key: "halves",
-      text: "Cut the cube into eight half-cubes; a point on a cut counts for one side. With nine points and eight half-cubes, two points share one. Here is where the first search stopped, with that half-cube outlined.",
+      text: "Cut the cube into eight half-cubes; a point on a cut counts for the low side. With nine points and eight half-cubes, two points share one. Here is where the first search stopped, with that half-cube outlined.",
       draw(g) {
         cube(g);
         const [i, j] = pigeonPair(STALLED);
@@ -150,7 +150,7 @@
     },
     {
       key: "diagonal",
-      text: `Two points in a half-cube are at most its diagonal apart, √3/2 (about ${fmt(R3)}). If every pair is at least √3/2 apart, the two that share a half-cube sit on its opposite corners.`,
+      text: `Two points in a half-cube are at most its diagonal apart, √3/2 (about ${fmt(R3)}). If every pair is at least √3/2 apart, the two that share one differ by 1/2 in every direction. Only the half-cube at one corner allows that, and they sit on its opposite corners.`,
       draw(g) {
         cube(g);
         halfCube(g, FRONT);
@@ -175,7 +175,7 @@
     },
     {
       key: "faces",
-      text: "The mirror image of the nine points is again nine points that far apart, so the same holds at all eight corners. If the centre is not one of the points, then at each corner one point is the centre of a face through it. One face centre serves four corners, so at least two are points.",
+      text: "Mirroring the nine points in one, two or all three middle planes moves any corner to that one, so the same holds at all eight corners. If the centre is not one of the points, then at each corner one point is the centre of a face through it. One face centre serves four corners, so at least two are points.",
       draw(g) {
         cube(g);
         FACE_CENTRES.forEach((p) => dot(g, p, "c9-ink", 3.6));
@@ -206,7 +206,7 @@
     },
     {
       key: "lean",
-      text: "Only the centre and the eight corners reach √3/2. Lean checks a proof of that statement; the theorem is isUniqueMaxMinDist_nine.",
+      text: "The only nine points all at least √3/2 apart are the centre and the eight corners. Lean checks a proof of that statement; the theorem is isUniqueMaxMinDist_nine.",
       draw(g) {
         cube(g);
         CORNERS.forEach((p) => dot(g, p, "c9-ink"));
