@@ -2,6 +2,15 @@
   "_comment": "Written by scripts/fetch-news.mjs (daily, .github/workflows/news-refresh.yml). Do not edit by hand: hand-written entries, the skip and hide lists and text overrides live in news/entries.json.",
   "releases": [
     {
+      "repo": "TheBenMeadows/packing-records",
+      "tag": "v1.7.0",
+      "name": "packing-records 1.7.0",
+      "date": "2026-11-29",
+      "published": "2026-11-29T04:58:54Z",
+      "url": "https://github.com/TheBenMeadows/packing-records/releases/tag/v1.7.0",
+      "notes": "Version 1.7 adds the Grassmannian files that Henry Cohn's table lists on 2026-11-27 and two tables of codes that Andries Brouwer's tables list. The data set goes from 7,620 to 7,634 files.\n\n- Grassmannian packings: 788 of the 1,666 files replaced. 781 come from a fourth search round sent on 2026-11-26, five lie on the orthoplex bound (10-4-60, 10-5-88, 11-4-69, 12-3-79 and 13-5-92), and 10-1-62 and 14-1-52 hold our file for one more subspace with one subspace deleted, which is the value the table lists. All are checked against the table as read on 2026-11-26 (margin 2.0e-10 to 5.6e-4, median 4.6e-6).\n- Codes: `brouwer-codes/` holds seven unrestricted or mixed binary/ternary codes and `brouwer-cw/` seven binary constant-weight codes, all 14 listed on Andries Brouwer's tables on 2026-11-28. The checker verifies word length, alphabet, weight, every pairwise Hamming distance, the word count and both bounds, and `check/mutate_v17.py` plants 11 defects.\n- Packomania: the 4-D ball file for N = 98 is now `pending`, because the table credits that row to another reference with a lower radius.\n- Lean (`lean/`, not in the Zenodo archive): optimality brackets for 10-5-56, 12-3-79 and 6-3-17, an"
+    },
+    {
       "repo": "mdws-org/abxfs-rs",
       "tag": "archive-bundles",
       "name": "ABX archive bundles",
@@ -525,6 +534,14 @@
     }
   ],
   "zenodo": [
+    {
+      "concept": "23906181",
+      "title": "packing-records: candidate improvements to record tables for packing, codes, energy and Thomson problems",
+      "version": "1.7.0",
+      "type": "dataset",
+      "date": "2026-11-28",
+      "url": "https://doi.org/10.5281/zenodo.24636029"
+    },
     {
       "concept": "24449094",
       "title": "Calibrating Auditors of Code-Review Claims, and Auditing Their Labels",
