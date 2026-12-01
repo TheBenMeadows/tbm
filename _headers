@@ -366,6 +366,16 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; frame-ancestors 'none';
 
+# Timbre shows each piece by running the program its series stores on Base, in a frame
+# of this same folder, and reads token data and ENS names from public endpoints. The
+# site policy is detached for this folder and replaced by one that adds those Base
+# endpoints, lets the folder frame itself (hence SAMEORIGIN in place of DENY) and run its own worker, and nothing else.
+/art/timbre/*
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://mainnet.base.org https://base-rpc.publicnode.com https://base.drpc.org https://ethereum-rpc.publicnode.com https://eth.drpc.org https://ccip-v3.ens.xyz https://api.coinbase.com; frame-src 'self'; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+
 /experiments/intervals/art/*
   Cache-Control: public, max-age=604800
 

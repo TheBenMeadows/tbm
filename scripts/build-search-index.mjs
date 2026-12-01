@@ -40,6 +40,7 @@ const PAGES = [
     { file: 'papers/auditor-calibration/index.html', url: '/papers/auditor-calibration/' },
     { file: 'art/index.html', url: '/art/' },
     { file: 'art/essentialism/index.html', url: '/art/essentialism/' },
+    { file: 'art/timbre/index.html', url: '/art/timbre/' },
     { file: 'archive/index.html', url: '/archive/' },
     { file: 'experiments/pendulum/index.html', url: '/experiments/pendulum/' },
     { file: 'experiments/porcine/index.html', url: '/experiments/porcine/' },
