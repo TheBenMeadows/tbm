@@ -537,6 +537,11 @@ html.dark #theme-toggle::before { content: "Light"; }
     font-weight: 500;
     padding: 0.85rem 0.4rem;
     transition: color 0.15s;
+    /* main's overflow-wrap: anywhere shrinks a flex item's min-content width
+       to one character, which lets a long annotation squeeze the title until
+       it breaks mid-word. break-word still breaks an overlong word but keeps
+       whole words as the minimum width. */
+    overflow-wrap: break-word;
 }
 .toc a:active { color: var(--accent); }
 .toc a:active .who { color: var(--ink); }
