@@ -1278,6 +1278,60 @@
   "siteWeeks": [
     {
       "repo": "TheBenMeadows/benjaminmeadows.com",
+      "week": "2026-11-23",
+      "date": "2026-11-29",
+      "pulls": [
+        21,
+        20,
+        19,
+        18,
+        17,
+        16,
+        15,
+        14
+      ],
+      "announce": true,
+      "title": "Publications section and research results added",
+      "summary": "A new Publications section lists three preprints and a data set, with research results credited in Brouwer, Packomania and Friedman tables."
+    },
+    {
+      "repo": "mdws-org/abx-explorer",
+      "week": "2026-11-23",
+      "date": "2026-11-27",
+      "pulls": [
+        23,
+        22
+      ],
+      "announce": true,
+      "title": "Collection descriptions and correct token counts",
+      "summary": "Collection pages now show the description stored in each contract, explain kind and mint terms, and list tokens using the contract's own count."
+    },
+    {
+      "repo": "mdws-org/everybadge",
+      "week": "2026-11-23",
+      "date": "2026-11-29",
+      "pulls": [
+        28,
+        27,
+        26
+      ],
+      "announce": true,
+      "title": "Long event names now shorten to fit tiles",
+      "summary": "Event tiles with long names now show a shorter version that fits two lines, keeping dates and numbers, with the full name still available on hover."
+    },
+    {
+      "repo": "mdws-org/poap-saver",
+      "week": "2026-11-23",
+      "date": "2026-11-29",
+      "pulls": [
+        33
+      ],
+      "announce": false,
+      "title": "",
+      "summary": ""
+    },
+    {
+      "repo": "TheBenMeadows/benjaminmeadows.com",
       "week": "2026-11-16",
       "date": "2026-11-19",
       "pulls": [
