@@ -713,6 +713,22 @@
     "pulls": [
       {
         "repo": "elder-plinius/V3R1T4S",
+        "number": 1343,
+        "title": "[claim] constant-weight-codes: A(29,10,10) >= 272 (table 266)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1343",
+        "date": "2026-12-05",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1348,
+        "title": "[claim] constant-weight-codes: A(25,4,6) >= 7891 (table 7800)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1348",
+        "date": "2026-12-05",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
         "number": 1009,
         "title": "[claim] spherical-codes-cohn-table: (29, 727) code with max cosine 0.2365030, below the table's 0.2400540",
         "url": "https://github.com/elder-plinius/V3R1T4S/pull/1009",
