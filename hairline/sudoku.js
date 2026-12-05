@@ -1,0 +1,123 @@
+/* Drawn on the Hairline kernel (MIT, Lucas Marques, https://github.com/lucasmarkes/hairline). */
+/**
+ * Sudoku: a nine by nine board lying on the desk as a thin slab, its cell
+ * lines dim and its box lines a step brighter, with the given digits as small
+ * square tiles standing on their cells. One more tile hangs above an empty
+ * cell, dashed lines dropping to an outline of its place: it is the bright mark at
+ * rest. Pointing at the board settles that tile into its cell, and the givens
+ * that decide it (its row, its column and its box) rise a little, spreading
+ * out from the cell on the 700ms curve. Leaving lifts the tile back and lowers
+ * them. The read-out names the cell. The slider is the stagger, in ms.
+ *
+ * The pattern: one choice, then a spread. 700ms tweens, one for the tile and
+ * one per given, each given's delay its distance from the cell. The hit test
+ * is the board's rest outline, read once.
+ */
+const {
+  Cam, extremes, facing, fit, hull, prism, proj, ringAt, rings, rrect, seg, poly,
+  tdone, tset, tval, tween, disposer, mk, pointer, put, register, solid,
+} = HL;
+
+const N = 9, CELL = 12, SIDE = N * CELL, SLAB = 4, BR = 5, BB = 1.6; // the board: cells, cell size, side, thickness, corner, crease inset
+const GAP = 1.7, TR = 1.4, TB = 0.8, TH = 2.6; // a tile: inset from its cell, corner, crease inset, height
+const HOV = 24, LIFT = 4; // the open tile's height above the board at rest; how far a deciding given rises
+const GIVEN = [
+  [0, 2], [2, 0], [1, 3], [4, 0], [0, 6], [6, 1], [2, 5], [5, 2], [3, 4],
+  [8, 1], [1, 7], [7, 3], [4, 7], [6, 6], [3, 8], [8, 5], [7, 8],
+];
+const OPEN = [4, 3]; // the empty cell the hint fills, as [x, y]
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  let step = value;
+  const C = Cam(45, 0.5, 1.86), pts = [];
+  for (const x of [0, SIDE]) for (const y of [0, SIDE]) pts.push([x, y, -SLAB], [x, y, 0]);
+  const ox = OPEN[0] * CELL, oy = OPEN[1] * CELL;
+  pts.push([ox, oy, HOV + TH], [ox + CELL, oy + CELL, HOV + TH]);
+  fit(C, pts, 200, 166);
+  const P = proj(C), front = facing(C);
+  const g = mk("g", {}, svg);
+
+  // The board: a slab, then its grid on the top face, the box lines a step brighter than the cell lines.
+  const [board, crease] = rings(0, 0, SIDE, SIDE, BR, BB);
+  put(solid(g), prism(P, front, board, crease, -SLAB, 0));
+  let cells = "", boxes = "";
+  for (let k = 1; k < N; k++) {
+    const d = seg(P(k * CELL, BB, 0), P(k * CELL, SIDE - BB, 0)) + seg(P(BB, k * CELL, 0), P(SIDE - BB, k * CELL, 0));
+    if (k % 3) cells += d; else boxes += d;
+  }
+  mk("path", { d: cells, class: "nf lo" }, g);
+  mk("path", { d: boxes, class: "nf sil" }, g);
+
+  // The open cell's place, a dashed guide, before any tile.
+  mk("path", { d: poly(ringAt(P, rrect(ox + GAP, oy + GAP, ox + CELL - GAP, oy + CELL - GAP, TR), 0)), class: "nf dash" }, g);
+
+  // The tiles, back to front by x + y: the givens, and the open one after the givens level with it, since it hangs above them.
+  const peer = ([x, y]) => x === OPEN[0] || y === OPEN[1] || (((x / 3) | 0) === ((OPEN[0] / 3) | 0) && ((y / 3) | 0) === ((OPEN[1] / 3) | 0));
+  const tiles = GIVEN.map((c) => ({ c, open: false, peer: peer(c) })).concat([{ c: OPEN, open: true, peer: false }])
+    .sort((a, b) => a.c[0] + a.c[1] + a.open / 2 - (b.c[0] + b.c[1] + b.open / 2) || a.c[0] - b.c[0]);
+  for (const t of tiles) {
+    const x = t.c[0] * CELL, y = t.c[1] * CELL;
+    [t.ring, t.inner] = rings(x + GAP, y + GAP, x + CELL - GAP, y + CELL - GAP, TR, TB);
+    if (t.open) t.drop = mk("path", { class: "nf dash" }, g);
+    t.el = solid(g);
+    t.z = tween(t.open ? HOV : 0);
+    t.d = NaN;
+    t.far = Math.max(Math.abs(t.c[0] - OPEN[0]), Math.abs(t.c[1] - OPEN[1]));
+  }
+  tiles.find((t) => t.open).el.sil.classList.add("hi");
+
+  function draw(now) {
+    let moving = false;
+    for (const t of tiles) {
+      if (!tdone(t.z, now)) moving = true;
+      const z = tval(t.z, now);
+      if (z === t.d) continue;
+      t.d = z;
+      put(t.el, prism(P, front, t.ring, t.inner, z, z + TH));
+      if (t.drop) t.drop.setAttribute("d", z < 0.5 ? "" : extremes(P, t.ring).slice(0, 2).map((q) => seg(P(q.u, q.v, 0), P(q.u, q.v, z))).join(""));
+    }
+    return moving;
+  }
+  const loop = register(stage, (_dt, now) => draw(now));
+  bag.add(loop.unregister);
+
+  // Hit area: the board's rest outline, read once.
+  const outline = hull([...ringAt(P, board, 0), ...ringAt(P, board, -SLAB)]);
+  const inside = ([x, y]) => {
+    let ok = false;
+    for (let a = 0, b = outline.length - 1; a < outline.length; b = a++) {
+      const [xa, ya] = outline[a], [xb, yb] = outline[b];
+      if ((ya > y) !== (yb > y) && x < ((xb - xa) * (y - ya)) / (yb - ya) + xa) ok = !ok;
+    }
+    return ok;
+  };
+  let on = false;
+  function aim(pt) {
+    const now = pt !== null && inside(pt);
+    if (now === on) return;
+    on = now;
+    const t0 = performance.now();
+    for (const t of tiles) {
+      if (t.open) tset(t.z, on ? 0 : HOV, t0, 0);
+      else if (t.peer) tset(t.z, on ? LIFT : 0, t0, t.far * step);
+    }
+    read.textContent = on ? `cell ${OPEN[1] + 1}·${OPEN[0] + 1}` : "rest";
+    loop.wake();
+  }
+
+  read.textContent = "rest";
+  draw(performance.now());
+  bag.add(pointer(stage, { move: (pt) => aim(pt), leave: () => aim(null) }));
+  bag.add(() => svg.replaceChildren());
+
+  return { set: (v) => { step = v; }, destroy: bag.dispose };
+}
+
+hairline({
+  name: "sudoku",
+  means: "A Sudoku board with one tile held over an empty cell: point at it and the tile settles in as its row, column and box rise.",
+  rules: [1, 2, 4, 5, 6],
+  range: [30, 45, 60],
+  mount,
+});
