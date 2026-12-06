@@ -713,6 +713,14 @@
     "pulls": [
       {
         "repo": "elder-plinius/V3R1T4S",
+        "number": 1341,
+        "title": "[claim] constant-weight-codes: A(27,12,11) >= 58 (table 54)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1341",
+        "date": "2026-12-06",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
         "number": 1343,
         "title": "[claim] constant-weight-codes: A(29,10,10) >= 272 (table 266)",
         "url": "https://github.com/elder-plinius/V3R1T4S/pull/1343",
