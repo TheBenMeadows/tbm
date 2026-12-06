@@ -92,7 +92,11 @@ function mount({ stage, svg, read }, value) {
     t.d = NaN;
     t.far = Math.max(Math.abs(t.c[0] - OPEN[0]), Math.abs(t.c[1] - OPEN[1]));
   }
-  tiles.find((t) => t.open).el.sil.classList.add("hi");
+  // Only the open tile is bright. The givens' outlines drop to the dim weight, so the box lines and the digits carry the board.
+  for (const t of tiles) {
+    if (t.open) t.el.sil.classList.add("hi");
+    else t.el.sil.classList.replace("sil", "lo");
+  }
 
   function draw(now) {
     let moving = false;
