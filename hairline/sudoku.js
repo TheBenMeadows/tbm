@@ -2,7 +2,8 @@
 /**
  * Sudoku: a nine by nine board lying on the desk as a slab. Its box lines run
  * edge to edge; its cell lines are dim and stop short of them, so the nine
- * boxes read before the cells do. The given digits are small
+ * boxes read before the cells do. The given digits are small, each drawn
+ * on its tile in strokes. They are
  * square tiles standing on their cells. One more tile hangs above an empty
  * cell, dashed lines dropping to an outline of its place: it is the bright mark at
  * rest. Pointing at the board settles that tile into its cell, and the givens
@@ -21,13 +22,29 @@ const {
 
 const N = 9, CELL = 12, SIDE = N * CELL, SLAB = 8, BR = 5, BB = 1.6; // the board: cells, cell size, side, thickness, corner, crease inset
 const GAP = 2, TR = 0.7, TB = 0.45, TH = 3.6; // a tile: inset from its cell, corner, crease inset, height
-const HOV = 18, LIFT = 8; // the open tile's height above the board at rest; how far a deciding given rises
+const HOV = 18, LIFT = 5; // the open tile's height above the board at rest; how far a deciding given rises
 const TICK = 2.2; // how far a cell line stops short of the box lines it runs between
 const GIVEN = [
   [0, 2], [2, 0], [1, 3], [4, 0], [0, 6], [6, 1], [2, 5], [5, 2], [3, 4], [0, 3], [5, 5],
   [8, 1], [1, 7], [7, 3], [4, 7], [6, 6], [3, 8], [8, 5], [7, 8],
 ];
 const OPEN = [4, 3]; // the empty cell the hint fills, as [x, y]
+
+// Digits as strokes on a grid two wide and two tall (x right, y down), the way a seven-segment display draws them.
+const DIGIT = {
+  1: [[[1, 0], [1, 2]]],
+  2: [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 2], [1, 2]]],
+  3: [[[0, 0], [1, 0], [1, 2], [0, 2]], [[0, 1], [1, 1]]],
+  4: [[[0, 0], [0, 1], [1, 1]], [[1, 0], [1, 2]]],
+  5: [[[1, 0], [0, 0], [0, 1], [1, 1], [1, 2], [0, 2]]],
+  6: [[[1, 0], [0, 0], [0, 2], [1, 2], [1, 1], [0, 1]]],
+  7: [[[0, 0], [1, 0], [1, 2]]],
+  8: [[[0, 0], [1, 0], [1, 2], [0, 2], [0, 0]], [[0, 1], [1, 1]]],
+  9: [[[1, 1], [0, 1], [0, 0], [1, 0], [1, 2], [0, 2]]],
+};
+const DW = 3.4, DH = 3.7; // a digit's width, and the height of each of its two storeys, measured along the tile's diagonals
+// The digit a solved board holds at [x, y]: a shifted-rows solution, so no row, column or box repeats one.
+const digitAt = ([x, y]) => ((y * 3 + ((y / 3) | 0) + x) % 9) + 1;
 
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
@@ -69,6 +86,8 @@ function mount({ stage, svg, read }, value) {
     [t.ring, t.inner] = rings(x + GAP, y + GAP, x + CELL - GAP, y + CELL - GAP, TR, TB);
     if (t.open) t.drop = mk("path", { class: "nf dash" }, g);
     t.el = solid(g);
+    t.num = mk("path", { class: t.open ? "nf hi" : "nf sil" }, g);
+    t.strokes = DIGIT[digitAt(t.c)];
     t.z = tween(t.open ? HOV : 0);
     t.d = NaN;
     t.far = Math.max(Math.abs(t.c[0] - OPEN[0]), Math.abs(t.c[1] - OPEN[1]));
@@ -83,7 +102,16 @@ function mount({ stage, svg, read }, value) {
       if (z === t.d) continue;
       t.d = z;
       put(t.el, prism(P, front, t.ring, t.inner, z, z + TH));
-      if (t.drop) t.drop.setAttribute("d", extremes(P, t.ring).slice(0, 2).map((q) => seg(P(q.u, q.v, 0), P(q.u, q.v, z))).join(""));
+      // The digit lies on the tile's top face along its diagonals, so it stands upright on screen.
+      const cx = (t.c[0] + 0.5) * CELL, cy = (t.c[1] + 0.5) * CELL, top = z + TH, r = Math.SQRT1_2;
+      const at = ([gx, gy]) => {
+        const a = (gx - 0.5) * DW * r, b = (gy - 1) * DH * r;
+        return P(cx + a + b, cy - a + b, top);
+      };
+      let d = "";
+      for (const stroke of t.strokes) for (let k = 1; k < stroke.length; k++) d += seg(at(stroke[k - 1]), at(stroke[k]));
+      t.num.setAttribute("d", d);
+      if (t.drop) t.drop.setAttribute("d", z < 0.05 ? "" : extremes(P, t.ring).slice(0, 2).map((q) => seg(P(q.u, q.v, 0), P(q.u, q.v, z))).join(""));
     }
     return moving;
   }
