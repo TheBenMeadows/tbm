@@ -1,7 +1,8 @@
 /* Drawn on the Hairline kernel (MIT, Lucas Marques, https://github.com/lucasmarkes/hairline). */
 /**
- * Sudoku: a nine by nine board lying on the desk as a thin slab, its cell
- * lines dim and its box lines a step brighter, with the given digits as small
+ * Sudoku: a nine by nine board lying on the desk as a slab. Its box lines run
+ * edge to edge; its cell lines are dim and stop short of them, so the nine
+ * boxes read before the cells do. The given digits are small
  * square tiles standing on their cells. One more tile hangs above an empty
  * cell, dashed lines dropping to an outline of its place: it is the bright mark at
  * rest. Pointing at the board settles that tile into its cell, and the givens
@@ -18,11 +19,12 @@ const {
   tdone, tset, tval, tween, disposer, mk, pointer, put, register, solid,
 } = HL;
 
-const N = 9, CELL = 12, SIDE = N * CELL, SLAB = 4, BR = 5, BB = 1.6; // the board: cells, cell size, side, thickness, corner, crease inset
-const GAP = 1.7, TR = 1.4, TB = 0.8, TH = 2.6; // a tile: inset from its cell, corner, crease inset, height
-const HOV = 24, LIFT = 4; // the open tile's height above the board at rest; how far a deciding given rises
+const N = 9, CELL = 12, SIDE = N * CELL, SLAB = 8, BR = 5, BB = 1.6; // the board: cells, cell size, side, thickness, corner, crease inset
+const GAP = 2, TR = 0.7, TB = 0.45, TH = 3.6; // a tile: inset from its cell, corner, crease inset, height
+const HOV = 18, LIFT = 8; // the open tile's height above the board at rest; how far a deciding given rises
+const TICK = 2.2; // how far a cell line stops short of the box lines it runs between
 const GIVEN = [
-  [0, 2], [2, 0], [1, 3], [4, 0], [0, 6], [6, 1], [2, 5], [5, 2], [3, 4],
+  [0, 2], [2, 0], [1, 3], [4, 0], [0, 6], [6, 1], [2, 5], [5, 2], [3, 4], [0, 3], [5, 5],
   [8, 1], [1, 7], [7, 3], [4, 7], [6, 6], [3, 8], [8, 5], [7, 8],
 ];
 const OPEN = [4, 3]; // the empty cell the hint fills, as [x, y]
@@ -38,13 +40,19 @@ function mount({ stage, svg, read }, value) {
   const P = proj(C), front = facing(C);
   const g = mk("g", {}, svg);
 
-  // The board: a slab, then its grid on the top face, the box lines a step brighter than the cell lines.
+  // The board: a slab, then its grid on the top face. Box lines cross the whole board; cell lines are dim and broken at every box line.
   const [board, crease] = rings(0, 0, SIDE, SIDE, BR, BB);
   put(solid(g), prism(P, front, board, crease, -SLAB, 0));
   let cells = "", boxes = "";
   for (let k = 1; k < N; k++) {
-    const d = seg(P(k * CELL, BB, 0), P(k * CELL, SIDE - BB, 0)) + seg(P(BB, k * CELL, 0), P(SIDE - BB, k * CELL, 0));
-    if (k % 3) cells += d; else boxes += d;
+    if (k % 3 === 0) {
+      boxes += seg(P(k * CELL, BB, 0), P(k * CELL, SIDE - BB, 0)) + seg(P(BB, k * CELL, 0), P(SIDE - BB, k * CELL, 0));
+      continue;
+    }
+    for (let b = 0; b < 3; b++) {
+      const a = b * 3 * CELL + TICK, z = (b + 1) * 3 * CELL - TICK;
+      cells += seg(P(k * CELL, a, 0), P(k * CELL, z, 0)) + seg(P(a, k * CELL, 0), P(z, k * CELL, 0));
+    }
   }
   mk("path", { d: cells, class: "nf lo" }, g);
   mk("path", { d: boxes, class: "nf sil" }, g);
@@ -75,7 +83,7 @@ function mount({ stage, svg, read }, value) {
       if (z === t.d) continue;
       t.d = z;
       put(t.el, prism(P, front, t.ring, t.inner, z, z + TH));
-      if (t.drop) t.drop.setAttribute("d", z < 0.5 ? "" : extremes(P, t.ring).slice(0, 2).map((q) => seg(P(q.u, q.v, 0), P(q.u, q.v, z))).join(""));
+      if (t.drop) t.drop.setAttribute("d", extremes(P, t.ring).slice(0, 2).map((q) => seg(P(q.u, q.v, 0), P(q.u, q.v, z))).join(""));
     }
     return moving;
   }
@@ -92,6 +100,7 @@ function mount({ stage, svg, read }, value) {
     }
     return ok;
   };
+  const reach = Math.max(...tiles.filter((t) => t.peer).map((t) => t.far));
   let on = false;
   function aim(pt) {
     const now = pt !== null && inside(pt);
@@ -100,7 +109,7 @@ function mount({ stage, svg, read }, value) {
     const t0 = performance.now();
     for (const t of tiles) {
       if (t.open) tset(t.z, on ? 0 : HOV, t0, 0);
-      else if (t.peer) tset(t.z, on ? LIFT : 0, t0, t.far * step);
+      else if (t.peer) tset(t.z, on ? LIFT : 0, t0, (on ? t.far : reach - t.far) * step);
     }
     read.textContent = on ? `cell ${OPEN[1] + 1}·${OPEN[0] + 1}` : "rest";
     loop.wake();
