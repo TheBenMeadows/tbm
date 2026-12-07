@@ -1,6 +1,11 @@
 /* Site search. Two modes from one file:
  *   - overlay  - the header's search button, on every page
- *   - page     - /search/?q=…, so a result set is linkable and shareable
+ *   - page     - /search/#q=…, so a result set is linkable and shareable
+ *
+ * The query lives in the URL fragment: browsers never send the part after "#" to the
+ * server, so a search leaves no trace in request logs. Inputs carry no `name`, so a
+ * form submitted without JS sends no query either. An old /search/?q=… link still
+ * works and is rewritten to the fragment form on load.
  *
  * The index is fetched lazily on first use, so a normal page load pays nothing for
  * search at all. No library: the corpus is ~11 KB, and staying dependency-free keeps
@@ -183,7 +188,6 @@
 
         var input = document.createElement('input');
         input.type = 'search';
-        input.name = 'q';
         input.id = 'search-input';
         input.className = 'search-input';
         input.setAttribute('placeholder', 'Search this site…');
@@ -254,11 +258,10 @@
         input.addEventListener('input', run);
         close.addEventListener('click', closeIt);
         form.addEventListener('submit', function (e) {
-            // With JS live we already show results; let the form fall through to
-            // /search/ only when the user explicitly wants a linkable page.
+            // Results already show in the overlay; Enter opens the linkable page.
             e.preventDefault();
             var q = input.value.trim();
-            if (q) window.location.href = '/search/?q=' + encodeURIComponent(q);
+            if (q) window.location.href = pageUrl(q);
         });
         wrap.addEventListener('click', function (e) {
             if (e.target === wrap) closeIt();
@@ -320,12 +323,22 @@
     }
 
     // ------------------------------------------------------------- /search/ ------
+    function pageUrl(q) {
+        return '/search/#q=' + encodeURIComponent(q);
+    }
+
+    function fragmentQuery() {
+        var params = new URLSearchParams(window.location.hash.slice(1));
+        return (params.get('q') || '').trim();
+    }
+
     function initPage(root) {
         var input = document.getElementById('search-page-input');
         var list = document.getElementById('search-page-results');
         var status = document.getElementById('search-page-status');
-        var params = new URLSearchParams(window.location.search);
-        var q0 = (params.get('q') || '').trim();
+        var legacy = (new URLSearchParams(window.location.search).get('q') || '').trim();
+        if (legacy) window.history.replaceState(null, '', pageUrl(legacy));
+        var q0 = fragmentQuery();
         if (q0) input.value = q0;
 
         function run(pushUrl) {
@@ -341,10 +354,7 @@
                 ? results.length + (results.length === 1 ? ' result' : ' results') + ' for “' + q + '”'
                 : 'No results for “' + q + '”.';
             renderInto(list, results, tokenize(q), null);
-            if (pushUrl) {
-                var next = '/search/?q=' + encodeURIComponent(q);
-                window.history.replaceState(null, '', next);
-            }
+            if (pushUrl) window.history.replaceState(null, '', pageUrl(q));
         }
 
         status.textContent = 'Loading…';
@@ -360,6 +370,11 @@
         root.addEventListener('submit', function (e) {
             e.preventDefault();
             run(true);
+        });
+        // A fragment-only change (back button, an edited address) does not reload the page.
+        window.addEventListener('hashchange', function () {
+            input.value = fragmentQuery();
+            run(false);
         });
     }
 

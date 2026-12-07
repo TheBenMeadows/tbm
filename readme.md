@@ -315,7 +315,7 @@ decisions behind it are at [`/tech/`](https://thebenmeadows.com/tech/).
 | `experiments/`, `infra/` | experiments gallery and the network/ASN colophon |
 | `ai/wins.json` | entries for `/ai/`; the page is generated from it by `scripts/build-ai.mjs` |
 | `papers/` | preprints: an index plus one page per paper with Google Scholar `citation_*` tags; each PDF sits beside its page (the one copy on the site), byte-identical to the Zenodo file |
-| `search/` | the search page (`/search/?q=…`) |
+| `search/` | the search page (`/search/#q=…`; the query stays in the URL fragment, which is never sent to the server) |
 | `404.html` | not-found page (self-contained, inline styles) |
 | `src/input.css`, `src/tailwind.css` | Tailwind source + settings shared with the experiment stylesheets |
 | `icons/` | social SVGs — repo-only since the typographic redesign; the site ships no icons |
