@@ -1,6 +1,9 @@
 /* Site search. Two modes from one file:
  *   - overlay  - the header's search button, on every page
- *   - page     - /search/?q=…, so a result set is linkable and shareable
+ *   - page     - /search/#q=…, so a result set is linkable and shareable
+ *
+ * The query travels in the URL fragment, which browsers do not send to the server.
+ * /search/?q=… links are still read.
  *
  * The index is fetched lazily on first use, so a normal page load pays nothing for
  * search at all. No library: the corpus is ~11 KB, and staying dependency-free keeps
@@ -258,7 +261,7 @@
             // /search/ only when the user explicitly wants a linkable page.
             e.preventDefault();
             var q = input.value.trim();
-            if (q) window.location.href = '/search/?q=' + encodeURIComponent(q);
+            if (q) window.location.href = '/search/#q=' + encodeURIComponent(q);
         });
         wrap.addEventListener('click', function (e) {
             if (e.target === wrap) closeIt();
@@ -324,8 +327,14 @@
         var input = document.getElementById('search-page-input');
         var list = document.getElementById('search-page-results');
         var status = document.getElementById('search-page-status');
-        var params = new URLSearchParams(window.location.search);
-        var q0 = (params.get('q') || '').trim();
+
+        function queryFromUrl() {
+            var inHash = new URLSearchParams(window.location.hash.slice(1)).get('q');
+            var inSearch = new URLSearchParams(window.location.search).get('q');
+            return (inHash || inSearch || '').trim();
+        }
+
+        var q0 = queryFromUrl();
         if (q0) input.value = q0;
 
         function run(pushUrl) {
@@ -342,7 +351,7 @@
                 : 'No results for “' + q + '”.';
             renderInto(list, results, tokenize(q), null);
             if (pushUrl) {
-                var next = '/search/?q=' + encodeURIComponent(q);
+                var next = '/search/#q=' + encodeURIComponent(q);
                 window.history.replaceState(null, '', next);
             }
         }
@@ -360,6 +369,14 @@
         root.addEventListener('submit', function (e) {
             e.preventDefault();
             run(true);
+        });
+        // The overlay, opened on this page, navigates to /search/#q=… without a reload.
+        window.addEventListener('hashchange', function () {
+            var q = queryFromUrl();
+            if (q && q !== input.value.trim()) {
+                input.value = q;
+                run(false);
+            }
         });
     }
 
