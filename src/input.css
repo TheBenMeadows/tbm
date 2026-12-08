@@ -372,15 +372,19 @@ main a {
     }
 }
 
-/* Body copy at every width avoids ending a paragraph on a single short word.
-   Browsers without text-wrap: pretty ignore the declaration and wrap as before. */
-main > p,
-main > ul:not(.toc) > li,
-main > ol > li,
-main > .e-content > p,
-main > .e-content > ul:not(.toc) > li,
-main > .e-content > ol > li {
-    text-wrap: pretty;
+/* Below 48rem body copy sets flush left, and there it avoids ending a
+   paragraph on a single short word. Not from 48rem up: on justified text
+   WebKit's text-wrap: pretty leaves 40-50% of word spaces wider than 0.5em
+   (check-measure allows 15%). Browsers without support wrap as before. */
+@media (max-width: 47.999rem) {
+    main > p,
+    main > ul:not(.toc) > li,
+    main > ol > li,
+    main > .e-content > p,
+    main > .e-content > ul:not(.toc) > li,
+    main > .e-content > ol > li {
+        text-wrap: pretty;
+    }
 }
 
 /* A short code token reads as broken when a line ends inside it ("script-" /
