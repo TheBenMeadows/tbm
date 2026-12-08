@@ -372,6 +372,17 @@ main a {
     }
 }
 
+/* Body copy at every width avoids ending a paragraph on a single short word.
+   Browsers without text-wrap: pretty ignore the declaration and wrap as before. */
+main > p,
+main > ul:not(.toc) > li,
+main > ol > li,
+main > .e-content > p,
+main > .e-content > ul:not(.toc) > li,
+main > .e-content > ol > li {
+    text-wrap: pretty;
+}
+
 /* A short code token reads as broken when a line ends inside it ("script-" /
    "src"), including at a hyphen it contains. scripts/mark-short-code.mjs gives
    inline code of 30 characters or fewer the class .nb at build time; longer
