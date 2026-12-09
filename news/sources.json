@@ -3,6 +3,15 @@
   "releases": [
     {
       "repo": "mdws-org/squint",
+      "tag": "v0.9.11",
+      "name": "Squint 0.9.11",
+      "date": "2026-12-08",
+      "published": "2026-12-08T22:03:47Z",
+      "url": "https://github.com/mdws-org/squint/releases/tag/v0.9.11",
+      "notes": "Remove Location Data strips scanned PDFs again, and Shrink no longer changes the colours of pictures inside PDFs.\n\nScanned PDFs. Most scanned documents store their pages as JBIG2 pictures, which 0.9.10 refused. Remove Location Data now reads each JBIG2 picture and leaves it exactly as it was, then removes the document's metadata as usual. It still refuses a PDF whose JBIG2 picture holds a comment segment or uses a layout squint does not read.\n\nInline pictures. Remove Location Data refuses a PDF only when a page draws a JPEG, JPEG 2000 or JBIG2 picture inline, which squint cannot look inside. Small inline bitmaps, which many statements and scans contain, no longer stop it. It also reads pictures and page content that 0.9.10 missed or could not read to the end, and a JPEG it cleans no longer makes the file larger.\n\nColours. Shrink and Shrink to a Quality Target re-encoded a CMYK JPEG inside a PDF as RGB, and changed grey pictures carrying a colour profile, pictures with a decode array or colour key, and pictures with a matte mask. They now leave those pictures as they are, so a PDF that holds them shrinks less.\n\nIf you ran Shrink on print-ready PDFs with Squint 0.9.10 or earlier, com"
+    },
+    {
+      "repo": "mdws-org/squint",
       "tag": "v0.9.10",
       "name": "Squint 0.9.10",
       "date": "2026-12-07",
@@ -720,6 +729,22 @@
   ],
   "outside": {
     "pulls": [
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1133,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (4, 28) coherence 0.5771170599, below the leaderboard's 0.57711826",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1133",
+        "date": "2026-12-08",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1344,
+        "title": "[claim] constant-weight-codes: A(30,10,10) >= 377 (table 373)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1344",
+        "date": "2026-12-08",
+        "accepted": true
+      },
       {
         "repo": "elder-plinius/V3R1T4S",
         "number": 1131,
