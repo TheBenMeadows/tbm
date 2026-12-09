@@ -25,7 +25,7 @@ supporting pages — [`/mirrors/`](https://thebenmeadows.com/mirrors/),
 compiles the CSS, the search index, the blog and the `/ai/` page; there is no
 framework or client-side rendering.
 
-Search is dependency-free on purpose. The corpus is about 230 KB across 45 pages
+Search is dependency-free on purpose. The corpus is about 230 KB across 46 pages
 and the index built from it about 250 KB — small enough to match in the browser
 without a search library. The usual pick, Pagefind, runs on WebAssembly, which
 under this site's `script-src 'self'` CSP would mean adding `'wasm-unsafe-eval'`.
