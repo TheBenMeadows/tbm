@@ -561,7 +561,7 @@ html.dark #theme-toggle::before { content: "Light"; }
 .toc .marks {
     display: block;
     margin-top: 0.3rem;
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     font-weight: 400;
