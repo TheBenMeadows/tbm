@@ -2,6 +2,24 @@
   "_comment": "Written by scripts/fetch-news.mjs (daily, .github/workflows/news-refresh.yml). Do not edit by hand: hand-written entries, the skip and hide lists and text overrides live in news/entries.json.",
   "releases": [
     {
+      "repo": "mdws-org/squint",
+      "tag": "v0.9.11",
+      "name": "Squint 0.9.11",
+      "date": "2026-12-08",
+      "published": "2026-12-08T22:03:47Z",
+      "url": "https://github.com/mdws-org/squint/releases/tag/v0.9.11",
+      "notes": "Remove Location Data strips scanned PDFs again, and Shrink no longer changes the colours of pictures inside PDFs.\n\nScanned PDFs. Most scanned documents store their pages as JBIG2 pictures, which 0.9.10 refused. Remove Location Data now reads each JBIG2 picture and leaves it exactly as it was, then removes the document's metadata as usual. It still refuses a PDF whose JBIG2 picture holds a comment segment or uses a layout squint does not read.\n\nInline pictures. Remove Location Data refuses a PDF only when a page draws a JPEG, JPEG 2000 or JBIG2 picture inline, which squint cannot look inside. Small inline bitmaps, which many statements and scans contain, no longer stop it. It also reads pictures and page content that 0.9.10 missed or could not read to the end, and a JPEG it cleans no longer makes the file larger.\n\nColours. Shrink and Shrink to a Quality Target re-encoded a CMYK JPEG inside a PDF as RGB, and changed grey pictures carrying a colour profile, pictures with a decode array or colour key, and pictures with a matte mask. They now leave those pictures as they are, so a PDF that holds them shrinks less.\n\nIf you ran Shrink on print-ready PDFs with Squint 0.9.10 or earlier, com"
+    },
+    {
+      "repo": "mdws-org/squint",
+      "tag": "v0.9.10",
+      "name": "Squint 0.9.10",
+      "date": "2026-12-07",
+      "published": "2026-12-07T14:59:52Z",
+      "url": "https://github.com/mdws-org/squint/releases/tag/v0.9.10",
+      "notes": "Squint no longer rewrites an encrypted PDF, and Remove Location Data removes or refuses several things it used to leave in place while reporting success.\n\nEncrypted PDFs. Shrink and Shrink to a Quality Target could write a password-protected PDF out as an empty file that no longer opens, and every mode wrote a PDF that opens without a password back with its password and print and copy restrictions gone. Squint replaces a file in place, so the original was lost. Every mode refuses an encrypted PDF now, and a PDF whose pages did not all load.\n\nIf you ran Shrink on password-protected PDFs with Squint 0.9.9 or earlier, check that they still open.\n\nPDF pictures. Remove Location Data removes the descriptive boxes and comments from JPEG 2000 pictures inside a PDF. It refuses a PDF that holds a JBIG2 picture, which most scanned documents do, and a PDF that draws a JPEG, JPEG 2000 or JBIG2 picture inline in a page, because it cannot yet look inside those. Earlier versions reported such a PDF clean without looking. A page whose content names its compression indirectly is not checked for inline pictures yet. Stripping JBIG2 pictures is planned for the next release.\n\nHEIC and video-in-HEIF. Us"
+    },
+    {
       "repo": "TheBenMeadows/packing-records",
       "tag": "v1.7.0",
       "name": "packing-records 1.7.0",
@@ -713,6 +731,46 @@
     "pulls": [
       {
         "repo": "elder-plinius/V3R1T4S",
+        "number": 1133,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (4, 28) coherence 0.5771170599, below the leaderboard's 0.57711826",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1133",
+        "date": "2026-12-08",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1344,
+        "title": "[claim] constant-weight-codes: A(30,10,10) >= 377 (table 373)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1344",
+        "date": "2026-12-08",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1131,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (6, 42) coherence 0.4311629053, below the leaderboard's 0.43368892",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1131",
+        "date": "2026-12-07",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1132,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (3, 41) coherence 0.7784778326, below the leaderboard's 0.77848806",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1132",
+        "date": "2026-12-07",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1342,
+        "title": "[claim] constant-weight-codes: A(26,8,9) >= 891 (table 890)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1342",
+        "date": "2026-12-07",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
         "number": 1341,
         "title": "[claim] constant-weight-codes: A(27,12,11) >= 58 (table 54)",
         "url": "https://github.com/elder-plinius/V3R1T4S/pull/1341",
@@ -1300,6 +1358,44 @@
     ]
   },
   "siteWeeks": [
+    {
+      "repo": "TheBenMeadows/benjaminmeadows.com",
+      "week": "2026-11-30",
+      "date": "2026-12-01",
+      "pulls": [
+        23,
+        22
+      ],
+      "announce": true,
+      "title": "Research results updated with thirty-two code bounds",
+      "summary": "The research section now credits thirty-two new lower bounds in Brouwer's code tables and nine point configurations on Friedman's distance page."
+    },
+    {
+      "repo": "mdws-org/abx-explorer",
+      "week": "2026-11-30",
+      "date": "2026-12-06",
+      "pulls": [
+        27,
+        26,
+        25,
+        24
+      ],
+      "announce": true,
+      "title": "Files section for searching ABX FS added",
+      "summary": "A new Files section lists every file and folder stored on ABX FS across four chains, searchable by name and content, with shareable links to results."
+    },
+    {
+      "repo": "mdws-org/everybadge",
+      "week": "2026-11-30",
+      "date": "2026-12-06",
+      "pulls": [
+        30,
+        29
+      ],
+      "announce": true,
+      "title": "Archive copies on Internet Archive and Arweave",
+      "summary": "The Mirror it section now links two full copies of the badge archive, one on the Internet Archive with original artwork and one on Arweave."
+    },
     {
       "repo": "TheBenMeadows/benjaminmeadows.com",
       "week": "2026-11-23",

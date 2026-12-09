@@ -25,7 +25,7 @@ supporting pages — [`/mirrors/`](https://thebenmeadows.com/mirrors/),
 compiles the CSS, the search index, the blog and the `/ai/` page; there is no
 framework or client-side rendering.
 
-Search is dependency-free on purpose. The corpus is about 230 KB across 45 pages
+Search is dependency-free on purpose. The corpus is about 230 KB across 46 pages
 and the index built from it about 250 KB — small enough to match in the browser
 without a search library. The usual pick, Pagefind, runs on WebAssembly, which
 under this site's `script-src 'self'` CSP would mean adding `'wasm-unsafe-eval'`.
@@ -315,7 +315,7 @@ decisions behind it are at [`/tech/`](https://thebenmeadows.com/tech/).
 | `experiments/`, `infra/` | experiments gallery and the network/ASN colophon |
 | `ai/wins.json` | entries for `/ai/`; the page is generated from it by `scripts/build-ai.mjs` |
 | `papers/` | preprints: an index plus one page per paper with Google Scholar `citation_*` tags; each PDF sits beside its page (the one copy on the site), byte-identical to the Zenodo file |
-| `search/` | the search page (`/search/#q=…`; the query stays in the URL fragment, which is never sent to the server) |
+| `search/` | the search page (`/search/#q=…`; `?q=` links are still read) |
 | `404.html` | not-found page (self-contained, inline styles) |
 | `src/input.css`, `src/tailwind.css` | Tailwind source + settings shared with the experiment stylesheets |
 | `icons/` | social SVGs — repo-only since the typographic redesign; the site ships no icons |

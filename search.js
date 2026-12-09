@@ -2,10 +2,8 @@
  *   - overlay  - the header's search button, on every page
  *   - page     - /search/#q=…, so a result set is linkable and shareable
  *
- * The query lives in the URL fragment: browsers never send the part after "#" to the
- * server, so a search leaves no trace in request logs. Inputs carry no `name`, so a
- * form submitted without JS sends no query either. An old /search/?q=… link still
- * works and is rewritten to the fragment form on load.
+ * The query travels in the URL fragment, which browsers do not send to the server.
+ * /search/?q=… links are still read.
  *
  * The index is fetched lazily on first use, so a normal page load pays nothing for
  * search at all. No library: the corpus is ~11 KB, and staying dependency-free keeps
@@ -188,6 +186,7 @@
 
         var input = document.createElement('input');
         input.type = 'search';
+        input.name = 'q';
         input.id = 'search-input';
         input.className = 'search-input';
         input.setAttribute('placeholder', 'Search this site…');
@@ -258,10 +257,11 @@
         input.addEventListener('input', run);
         close.addEventListener('click', closeIt);
         form.addEventListener('submit', function (e) {
-            // Results already show in the overlay; Enter opens the linkable page.
+            // With JS live we already show results; let the form fall through to
+            // /search/ only when the user explicitly wants a linkable page.
             e.preventDefault();
             var q = input.value.trim();
-            if (q) window.location.href = pageUrl(q);
+            if (q) window.location.href = '/search/#q=' + encodeURIComponent(q);
         });
         wrap.addEventListener('click', function (e) {
             if (e.target === wrap) closeIt();
@@ -323,22 +323,18 @@
     }
 
     // ------------------------------------------------------------- /search/ ------
-    function pageUrl(q) {
-        return '/search/#q=' + encodeURIComponent(q);
-    }
-
-    function fragmentQuery() {
-        var params = new URLSearchParams(window.location.hash.slice(1));
-        return (params.get('q') || '').trim();
-    }
-
     function initPage(root) {
         var input = document.getElementById('search-page-input');
         var list = document.getElementById('search-page-results');
         var status = document.getElementById('search-page-status');
-        var legacy = (new URLSearchParams(window.location.search).get('q') || '').trim();
-        if (legacy) window.history.replaceState(null, '', pageUrl(legacy));
-        var q0 = fragmentQuery();
+
+        function queryFromUrl() {
+            var inHash = new URLSearchParams(window.location.hash.slice(1)).get('q');
+            var inSearch = new URLSearchParams(window.location.search).get('q');
+            return (inHash || inSearch || '').trim();
+        }
+
+        var q0 = queryFromUrl();
         if (q0) input.value = q0;
 
         function run(pushUrl) {
@@ -354,7 +350,10 @@
                 ? results.length + (results.length === 1 ? ' result' : ' results') + ' for “' + q + '”'
                 : 'No results for “' + q + '”.';
             renderInto(list, results, tokenize(q), null);
-            if (pushUrl) window.history.replaceState(null, '', pageUrl(q));
+            if (pushUrl) {
+                var next = '/search/#q=' + encodeURIComponent(q);
+                window.history.replaceState(null, '', next);
+            }
         }
 
         status.textContent = 'Loading…';
@@ -371,10 +370,13 @@
             e.preventDefault();
             run(true);
         });
-        // A fragment-only change (back button, an edited address) does not reload the page.
+        // The overlay, opened on this page, navigates to /search/#q=… without a reload.
         window.addEventListener('hashchange', function () {
-            input.value = fragmentQuery();
-            run(false);
+            var q = queryFromUrl();
+            if (q && q !== input.value.trim()) {
+                input.value = q;
+                run(false);
+            }
         });
     }
 
