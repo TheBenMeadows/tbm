@@ -731,6 +731,46 @@
     "pulls": [
       {
         "repo": "elder-plinius/V3R1T4S",
+        "number": 1136,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (3, 24) coherence 0.7190647707, below the leaderboard's 0.71909565",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1136",
+        "date": "2026-12-09",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1137,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (6, 49) coherence 0.4658862139, below the leaderboard's 0.46590261",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1137",
+        "date": "2026-12-09",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1143,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (6, 48) coherence 0.4624655547, below the leaderboard's 0.46253866",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1143",
+        "date": "2026-12-09",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1144,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (6, 46) coherence 0.4554104373, below the leaderboard's 0.45560317",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1144",
+        "date": "2026-12-09",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1145,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (3, 46) coherence 0.7942836704, below the leaderboard's 0.79435710",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1145",
+        "date": "2026-12-09",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
         "number": 1133,
         "title": "[claim] game-of-sloanes-complex-line-packings: (4, 28) coherence 0.5771170599, below the leaderboard's 0.57711826",
         "url": "https://github.com/elder-plinius/V3R1T4S/pull/1133",
