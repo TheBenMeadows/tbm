@@ -731,6 +731,46 @@
     "pulls": [
       {
         "repo": "elder-plinius/V3R1T4S",
+        "number": 1134,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (5, 32) coherence 0.4868147200, below the leaderboard's 0.48688165",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1134",
+        "date": "2026-12-10",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1138,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (5, 38) coherence 0.4999809988, below the leaderboard's 0.49998890",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1138",
+        "date": "2026-12-10",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1346,
+        "title": "[claim] constant-weight-codes: A(28,8,10) >= 2175 (table 2167)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1346",
+        "date": "2026-12-10",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1400,
+        "title": "[claim] constant-weight-codes: A(75,14,8) >= 90 (table 89 by monotonicity)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1400",
+        "date": "2026-12-10",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1402,
+        "title": "[claim] brouwer-qary-unrestricted-a3-a4-a5: A3(15,5) >= 10206 (table 7929)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1402",
+        "date": "2026-12-10",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
         "number": 1136,
         "title": "[claim] game-of-sloanes-complex-line-packings: (3, 24) coherence 0.7190647707, below the leaderboard's 0.71909565",
         "url": "https://github.com/elder-plinius/V3R1T4S/pull/1136",
