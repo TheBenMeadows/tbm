@@ -731,6 +731,70 @@
     "pulls": [
       {
         "repo": "elder-plinius/V3R1T4S",
+        "number": 1135,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (7, 32) coherence 0.3522003806, below the leaderboard's 0.35229897",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1135",
+        "date": "2026-12-11",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1141,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (6, 24) coherence 0.3696053676, below the leaderboard's 0.36998252",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1141",
+        "date": "2026-12-11",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1146,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (3, 38) coherence 0.7718841533, below the leaderboard's 0.77189089",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1146",
+        "date": "2026-12-11",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1147,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (5, 33) coherence 0.4909037937, below the leaderboard's 0.49101569",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1147",
+        "date": "2026-12-11",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1148,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (7, 20) coherence 0.3130761408, below the leaderboard's 0.31334596",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1148",
+        "date": "2026-12-11",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1151,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (7, 26) coherence 0.3330718744, below the leaderboard's 0.33315439",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1151",
+        "date": "2026-12-11",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1152,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (6, 38) coherence 0.4167504374, below the leaderboard's 0.41682055",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1152",
+        "date": "2026-12-11",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1154,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (7, 23) coherence 0.3253417037, below the leaderboard's 0.32539307",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1154",
+        "date": "2026-12-11",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
         "number": 1134,
         "title": "[claim] game-of-sloanes-complex-line-packings: (5, 32) coherence 0.4868147200, below the leaderboard's 0.48688165",
         "url": "https://github.com/elder-plinius/V3R1T4S/pull/1134",
