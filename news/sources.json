@@ -731,6 +731,22 @@
     "pulls": [
       {
         "repo": "elder-plinius/V3R1T4S",
+        "number": 1140,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (7, 25) coherence 0.3320683283, below the leaderboard's 0.33247138",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1140",
+        "date": "2026-12-12",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1142,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (7, 19) coherence 0.3088364002, below the leaderboard's 0.30884718",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1142",
+        "date": "2026-12-12",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
         "number": 1135,
         "title": "[claim] game-of-sloanes-complex-line-packings: (7, 32) coherence 0.3522003806, below the leaderboard's 0.35229897",
         "url": "https://github.com/elder-plinius/V3R1T4S/pull/1135",
@@ -1203,6 +1219,14 @@
       }
     ],
     "issues": [
+      {
+        "repo": "vojtaholik/good-css",
+        "number": 7,
+        "title": "Proposal: `align-content` on a block container for vertical centering",
+        "url": "https://github.com/vojtaholik/good-css/issues/7",
+        "date": "2026-12-12",
+        "fixed": true
+      },
       {
         "repo": "LadybirdBrowser/ladybird",
         "number": 15868,
