@@ -731,6 +731,38 @@
     "pulls": [
       {
         "repo": "elder-plinius/V3R1T4S",
+        "number": 1139,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (3, 49) coherence 0.8014002929, below the leaderboard's 0.80155093",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1139",
+        "date": "2026-12-13",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1149,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (7, 30) coherence 0.3452270454, below the leaderboard's 0.34639121",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1149",
+        "date": "2026-12-13",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1150,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (4, 29) coherence 0.5773298206, below the leaderboard's 0.57733882",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1150",
+        "date": "2026-12-13",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1347,
+        "title": "[claim] constant-weight-codes: A(27,8,12) >= 3400 (table 3393)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1347",
+        "date": "2026-12-13",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
         "number": 1140,
         "title": "[claim] game-of-sloanes-complex-line-packings: (7, 25) coherence 0.3320683283, below the leaderboard's 0.33247138",
         "url": "https://github.com/elder-plinius/V3R1T4S/pull/1140",
@@ -1526,6 +1558,51 @@
     ]
   },
   "siteWeeks": [
+    {
+      "repo": "mdws-org/abx-explorer",
+      "week": "2026-12-07",
+      "date": "2026-12-08",
+      "pulls": [
+        38,
+        37,
+        36,
+        35,
+        34,
+        33,
+        32,
+        31,
+        30,
+        29,
+        28
+      ],
+      "announce": true,
+      "title": "Libraries view and collection library links added",
+      "summary": "The Files section now lists every registry library with the stored file holding it, and each collection's detail view links its libraries to those files."
+    },
+    {
+      "repo": "mdws-org/everybadge",
+      "week": "2026-12-07",
+      "date": "2026-12-13",
+      "pulls": [
+        32,
+        31
+      ],
+      "announce": true,
+      "title": "Small AVIF copies added to Mirror it",
+      "summary": "The Mirror it section now lists an IPFS root of 128 pixel AVIF copies of all 181,510 badges, about 0.55 GB, offered as a convenience alongside the archive."
+    },
+    {
+      "repo": "mdws-org/orthodoxprayers",
+      "week": "2026-12-07",
+      "date": "2026-12-12",
+      "pulls": [
+        72,
+        71
+      ],
+      "announce": false,
+      "title": "",
+      "summary": ""
+    },
     {
       "repo": "TheBenMeadows/benjaminmeadows.com",
       "week": "2026-11-30",
