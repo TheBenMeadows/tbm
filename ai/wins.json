@@ -61,6 +61,60 @@
             ]
         },
         {
+            "id": "v3r1t4s-game-of-sloanes-seven",
+            "date": "2026-12-12",
+            "kind": "merged",
+            "title": "V3R1T4S: better complex line packings for seven Game of Sloanes rows",
+            "where": "V3R1T4S (elder-plinius), known-knowns/game-of-sloanes-complex-line-packings",
+            "summary": "The Game of Sloanes leaderboard lists, for n lines in complex d-dimensional space, the lowest known coherence: the largest absolute inner product between unit vectors on any two of the lines. Seven packings have a lower coherence than the leaderboard's value on rows not marked optimal, each recomputed in exact arithmetic from the posted decimals: (5, 32) 0.4868147200 against 0.48688165, (5, 38) 0.4999809988 against 0.49998890, (6, 24) 0.3696053676 against 0.36998252, (7, 19) 0.3088364002 against 0.30884718, (7, 25) 0.3320683283 against 0.33247138, (7, 26) 0.3330718744 against 0.33315439 and (7, 32) 0.3522003806 against 0.35229897. The gains run from 7.9e-6 to 4.0e-4. The packings came from random complex starts, smoothed descent on the overlaps, basin hopping and a linear-programming polish; no posted packing was used as a start. V3R1T4S merged the seven claims between 2026-12-10 and 2026-12-12. The same packings are in an open pull request to the leaderboard, which as of 2026-12-12 still lists the old values.",
+            "links": [
+                { "label": "the pull request for (5, 32)", "url": "https://github.com/elder-plinius/V3R1T4S/pull/1134" },
+                { "label": "the pull request for (5, 38)", "url": "https://github.com/elder-plinius/V3R1T4S/pull/1138" },
+                { "label": "the pull request for (6, 24)", "url": "https://github.com/elder-plinius/V3R1T4S/pull/1141" },
+                { "label": "the pull request for (7, 19)", "url": "https://github.com/elder-plinius/V3R1T4S/pull/1142" },
+                { "label": "the pull request for (7, 25)", "url": "https://github.com/elder-plinius/V3R1T4S/pull/1140" },
+                { "label": "the pull request for (7, 26)", "url": "https://github.com/elder-plinius/V3R1T4S/pull/1151" },
+                { "label": "the pull request for (7, 32)", "url": "https://github.com/elder-plinius/V3R1T4S/pull/1135" },
+                { "label": "the leaderboard", "url": "https://github.com/gnikylime/GameofSloanes" }
+            ]
+        },
+        {
+            "id": "v3r1t4s-constant-weight-28-8-10",
+            "date": "2026-12-10",
+            "kind": "merged",
+            "title": "V3R1T4S: a 2175-word constant-weight code for A(28,8,10)",
+            "where": "V3R1T4S (elder-plinius), known-knowns/bigger-codes",
+            "summary": "A(n,d,w) is the largest number of binary words of length n and weight w with any two differing in at least d places. A code of 2175 words for A(28,8,10) beats the 2167 that Brouwer's constant-weight table listed on 2026-12-03, credited to Basma Smart, and the 2168 it listed by 2026-12-09, credited to Thibaud Francony. It came from a bit-swap tabu search, Christopher Rosin's search (arXiv:2603.00174) seeded as in William Echols (arXiv:2608.13906), started from the table's 2167-word code. V3R1T4S merged the claim on 2026-12-10. The table now lists 2177 for this cell, from Denys Piven (email of 2026-12-10), so 2175 is no longer the best known.",
+            "links": [
+                { "label": "the pull request", "url": "https://github.com/elder-plinius/V3R1T4S/pull/1346" },
+                { "label": "the table", "url": "https://aeb.win.tue.nl/codes/Andw.html" }
+            ]
+        },
+        {
+            "id": "v3r1t4s-constant-weight-75-14-8",
+            "date": "2026-12-10",
+            "kind": "merged",
+            "title": "V3R1T4S: a 90-word constant-weight code for A(75,14,8)",
+            "where": "V3R1T4S (elder-plinius), known-knowns/constant-weight-codes",
+            "summary": "Brouwer's constant-weight table lists no lower bound for A(75,14,8), only the upper bound 93. Its 89-word code for A(72,14,8), from the lines of the affine plane AG(2,9), lengthened by three zero coordinates gives 89 words at length 75. A bit-swap tabu search started from that code reached 90 words with every pair at distance at least 14. V3R1T4S merged the claim on 2026-12-10. As of 2026-12-12 the table does not list it.",
+            "links": [
+                { "label": "the pull request", "url": "https://github.com/elder-plinius/V3R1T4S/pull/1400" },
+                { "label": "the table", "url": "https://aeb.win.tue.nl/codes/Andw.html" }
+            ]
+        },
+        {
+            "id": "v3r1t4s-ternary-15-5",
+            "date": "2026-12-10",
+            "kind": "merged",
+            "title": "V3R1T4S: a 10206-word ternary code for A3(15,5)",
+            "where": "V3R1T4S (elder-plinius), known-knowns/brouwer-qary-unrestricted-a3-a4-a5",
+            "summary": "A3(15,5) is the largest number of ternary words of length 15 with any two differing in at least 5 places. A code of 10206 words beats the 7929 that Brouwer's ternary table lists, from Oscar Sanchez (email of 2026-10-17); the table's upper bound is 29213. The code is a union of 14 cosets of a linear [15,6,5] ternary code, built from a linear [14,8,5] code found by a seeded hill climb and a search for cosets whose union keeps distance 5. V3R1T4S merged the claim on 2026-12-10. As of 2026-12-12 the table does not list it.",
+            "links": [
+                { "label": "the pull request", "url": "https://github.com/elder-plinius/V3R1T4S/pull/1402" },
+                { "label": "the table", "url": "https://aeb.win.tue.nl/codes/ternary-1.html" }
+            ]
+        },
+        {
             "id": "v3r1t4s-spherical-29-727",
             "date": "2026-11-19",
             "kind": "merged",
