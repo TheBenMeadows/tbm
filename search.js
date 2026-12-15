@@ -3,7 +3,8 @@
  *   - page     - /search/#q=…, so a result set is linkable and shareable
  *
  * The query travels in the URL fragment, which browsers do not send to the server.
- * /search/?q=… links are still read.
+ * Inputs carry no `name`, so a form submitted without JS sends no query either.
+ * /search/?q=… links are still read, and rewritten to the fragment form on load.
  *
  * The index is fetched lazily on first use, so a normal page load pays nothing for
  * search at all. No library: the corpus is ~11 KB, and staying dependency-free keeps
@@ -186,7 +187,6 @@
 
         var input = document.createElement('input');
         input.type = 'search';
-        input.name = 'q';
         input.id = 'search-input';
         input.className = 'search-input';
         input.setAttribute('placeholder', 'Search this site…');
@@ -336,6 +336,9 @@
 
         var q0 = queryFromUrl();
         if (q0) input.value = q0;
+        if (q0 && window.location.search) {
+            window.history.replaceState(null, '', '/search/#q=' + encodeURIComponent(q0));
+        }
 
         function run(pushUrl) {
             var q = input.value.trim();
