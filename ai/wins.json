@@ -396,6 +396,18 @@
             ]
         },
         {
+            "id": "good-css-align-content",
+            "date": "2026-12-12",
+            "kind": "reported",
+            "title": "Vertical centering on a plain block, proposed and added to a CSS practices guide",
+            "where": "good-css",
+            "summary": "Centering a hero or an empty state usually meant reaching for flex, grid or an extra wrapper. A block container can do it alone with align-content: center. The guide now teaches that, along with when flex, grid or a wrapper still has a job to do.",
+            "links": [
+                { "label": "the proposal", "url": "https://github.com/vojtaholik/good-css/issues/7" },
+                { "label": "the published page", "url": "https://good-css.com/vertical-centering-with-align-content" }
+            ]
+        },
+        {
             "id": "maghue-grace-window",
             "date": "2026-08-27",
             "kind": "merged",
