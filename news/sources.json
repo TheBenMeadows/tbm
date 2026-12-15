@@ -2,6 +2,15 @@
   "_comment": "Written by scripts/fetch-news.mjs (daily, .github/workflows/news-refresh.yml). Do not edit by hand: hand-written entries, the skip and hide lists and text overrides live in news/entries.json.",
   "releases": [
     {
+      "repo": "TheBenMeadows/tbm",
+      "tag": "2026.12.15",
+      "name": "2026.12.15",
+      "date": "2026-12-15",
+      "published": "2026-12-15T04:42:26Z",
+      "url": "https://github.com/TheBenMeadows/tbm/releases/tag/2026.12.15",
+      "notes": "Arweave `FoCwB0-NjDtWlX6k6ogTjerZP8P5hZTqGE3DJsZChOM` — `ar://thebenmeadows`\nManifest sha256 `73f08c513207e65845a33d94ac88f3412a32faf6dcb0cd964cb9397f4f04ed70`, signed to Nostr and anchored with OpenTimestamps.\n\nThe continuous mirrors (Cloudflare, Netlify, onion, i2p) already track `main`; this release is what the pinned surfaces — Arweave, IPNS, and the Nostr nsite — now serve.\n\nAssets:\n\n`tbm-2026.12.15.zim` is the whole site as a single offline archive: open it in [Kiwix](https://kiwix.org/) with no network at all.\n\n`tbm-2026.12.15.bundle` is the full git history in one file: `git clone tbm-2026.12.15.bundle tbm`.\n\n`tbm-2026.12.15.torrent` is trackerless with an HTTP webseed, so the swarm stays reachable if this origin does not.\n\n`tbm-2026.12.15-manifest.json` and `tbm-2026.12.15-manifest.json.ots` verify the Bitcoin anchor on their own: put both in one directory and run `ots verify tbm-2026.12.15-manifest.json.ots`.\n\n`tbm-2026.12.15-SHA256SUMS.txt` covers every asset above. Download them into one directory and run `shasum -a 256 -c tbm-2026.12.15-SHA256SUMS.txt`. It does not cover the Source code (zip/tar.gz) links, which GitHub regenerates on demand."
+    },
+    {
       "repo": "mdws-org/squint",
       "tag": "v0.9.11",
       "name": "Squint 0.9.11",
@@ -729,6 +738,38 @@
   ],
   "outside": {
     "pulls": [
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1366,
+        "title": "[claim] brouwer-mixed-binary-ternary-codes: N(10,4,5) >= 244 (table 235)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1366",
+        "date": "2026-12-14",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1425,
+        "title": "[claim] constant-weight-codes: A(26,6,11) >= 12726 (table 12724)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1425",
+        "date": "2026-12-14",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1438,
+        "title": "[claim] brouwer-qary-unrestricted-a3-a4-a5: A3(12,5) >= 756 (table 729)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1438",
+        "date": "2026-12-14",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1449,
+        "title": "[claim] constant-weight-codes: A(27,8,12) >= 3401 (table 3399)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1449",
+        "date": "2026-12-14",
+        "accepted": true
+      },
       {
         "repo": "elder-plinius/V3R1T4S",
         "number": 1139,
