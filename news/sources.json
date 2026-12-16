@@ -740,6 +740,14 @@
     "pulls": [
       {
         "repo": "elder-plinius/V3R1T4S",
+        "number": 1460,
+        "title": "[claim] constant-weight-codes: A(26,6,11) >= 12741 (table 12724)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1460",
+        "date": "2026-12-16",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
         "number": 1366,
         "title": "[claim] brouwer-mixed-binary-ternary-codes: N(10,4,5) >= 244 (table 235)",
         "url": "https://github.com/elder-plinius/V3R1T4S/pull/1366",
