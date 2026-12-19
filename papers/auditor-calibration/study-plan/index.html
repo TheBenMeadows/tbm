@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Plan by Benjamin Meadows (December 2026) for a follow-up to the auditor-calibration preprint: about 1,000 code-review claims from public repositories, two outside reviewers and a tie-breaker, auditor models from Anthropic, OpenAI and Google, and a held-out split." />
+        <meta name="color-scheme" content="dark light" />
+        <link rel="canonical" href="https://thebenmeadows.com/papers/auditor-calibration/study-plan/" />
+        <link rel="alternate" type="application/atom+xml" title="Site releases" href="/feed.xml" />
+        <link rel="alternate" type="application/rss+xml" title="Site releases (RSS)" href="/rss.xml" />
+
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="TheBenMeadows" />
+        <meta property="og:title" content="Auditor calibration on public code: study plan" />
+        <meta property="og:description" content="Plan by Benjamin Meadows (December 2026) for a follow-up to the auditor-calibration preprint: about 1,000 code-review claims from public repositories, two outside reviewers and a tie-breaker, auditor models from Anthropic, OpenAI and Google, and a held-out split." />
+        <meta property="og:url" content="https://thebenmeadows.com/papers/auditor-calibration/study-plan/" />
+        <meta property="og:image" content="https://thebenmeadows.com/og.png" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="TheBenMeadows · thebenmeadows.com" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Auditor calibration on public code: study plan" />
+        <meta name="twitter:description" content="Plan by Benjamin Meadows (December 2026) for a follow-up to the auditor-calibration preprint: about 1,000 code-review claims from public repositories, two outside reviewers and a tie-breaker, auditor models from Anthropic, OpenAI and Google, and a held-out split." />
+        <meta name="twitter:image" content="https://thebenmeadows.com/og.png" />
+
+        <title>Auditor calibration on public code: study plan · TheBenMeadows</title>
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+
+        <link rel="icon" href="/favicon/favicon.ico" type="image/x-icon" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+        <link rel="manifest" href="/favicon/site.webmanifest" />
+
+        <link
+            rel="preload"
+            href="/fonts/publicsans-v2.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link rel="stylesheet" href="/output.css" />
+        <script src="/theme.js"></script>
+        <script src="/search.js" defer></script>
+    </head>
+    <body id="top" class="bg-black read">
+        <header class="running-head">
+            <span class="rh-left"><a href="/">Index</a></span>
+            <nav class="rh-right">
+                <button id="search-open" type="button" aria-label="Search this site" title="Search (press / )">Search</button>
+                <span aria-hidden="true">&nbsp;&middot;&nbsp;</span>
+                <button id="theme-toggle" type="button" aria-label="Switch theme"></button>
+            </nav>
+        </header>
+        <main class="text-neutral-400 max-w-(--breakpoint-md) mx-auto px-6 pt-8 pb-12 leading-relaxed">
+            <div class="font-mono text-xs uppercase tracking-widest text-neutral-500">Study plan &middot; draft &middot; 18 Dec 2026 &middot; CC BY 4.0</div>
+            <h1 class="mt-3 text-white text-3xl font-bold" style="letter-spacing: -0.025em">Auditor calibration on public code: study plan</h1>
+            <p class="mt-4">Benjamin Meadows &middot; Independent Researcher</p>
+            <p class="mt-4">The follow-up to <a class="text-neutral-300 underline underline-offset-4 hover:text-white transition-colors" href="/papers/auditor-calibration/">Calibrating Auditors of Code-Review Claims, and Auditing Their Labels</a> (P1). This is the plan as it stands; the protocol and analysis plan go on Zenodo before any claim is labeled, and that record is the one to hold the study to.</p>
+
+            <h2 class="mt-10 text-white text-lg font-bold">Why</h2>
+            <p class="mt-3">The oversight decision: as AI systems write and review more code, AI training and evaluation code included, people can read only a share of what gets flagged, so an auditor model's confidence decides which flags a human reads and which are dismissed. Review tools are starting to offer confidence thresholds for dismissing findings; an open pull request on Anthropic's Claude Code proposes one with a default of 80 (<a class="text-neutral-300 underline underline-offset-4 hover:text-white transition-colors" href="https://github.com/anthropics/claude-code/pull/82794" target="_blank" rel="noopener">anthropics/claude-code#82794</a>). A team that lets an auditor dismiss flags below some confidence needs to know how many real problems end up in the dismissed pile on code the auditor has not seen. P1 showed that on a small set the measurement itself (who labels, how "real" is defined, how the cases were built) moved results as much as the choice of model. This project repeats the measurement on other people's code, with labels that are not mine alone, and reports how many real findings a fixed dismiss rule throws away. If that number is high, the result says to keep human review of dismissed flags; if it is low, it says how far the review load can be cut and with what uncertainty. The study covers code-review triage only. The data and harness are public so a team can score its own auditor before trusting it with that decision.</p>
+            <h2 class="mt-10 text-white text-lg font-bold">Scope</h2>
+            <ol class="mt-3">
+                <li>Claims: about 1,000, each pinned to a commit in a public repo whose license allows redistribution of the needed excerpts, from three sources kept as separate strata: comments by AI code-review tools on public pull requests (natural claims), human review comments (natural claims), and a smaller set of constructed false claims (the P1 mutation classes: a true claim with one detail changed, or an invented one).</li>
+                <li>Labels: two outside reviewers label every claim on their own; a third paid reviewer labels only the claims where they disagree, and the majority decides, so I do not adjudicate. All label sets are released. The target definition, including how compound claims are scored, is fixed in writing before labeling starts. Reviewers are recruited on a freelance platform such as Upwork. Criteria: working software engineers with code-review experience who read the languages of the sampled repos. Up to four candidates do a paid trial on the same 50 pilot claims; I keep the two whose labels follow the written definition and whose reasons cite the code, the third reviewer comes from the same trial, and the trial measures minutes per claim.</li>
+                <li>Lanes: tool-using auditors (the P1 harness: read-only repo tools) and tool-free judges (the files inline, no tools), with models from three providers: Anthropic, OpenAI and Google (no Cognition model), 3 runs per claim.</li>
+                <li>Measures: AUROC as the primary endpoint, then Brier score, recall, specificity, calibration by bin with intervals (P1 gave none for the bins), and the error rate of a dismiss rule fixed in the plan: the share of real findings among the claims an auditor would dismiss (reported probability below a set threshold), with intervals. Results are split by claim source.</li>
+                <li>Held-out set: about 20% of the claims, drawn at random within each source before any run. Their claims and commits are public like the rest, because the source comments already are. What stays private is the answer: their labels, panel votes, and the scored columns of their run rows. The reason is that a model released after the dataset can still be scored on answers it could not have trained on; it cannot show the comments themselves were unseen. On day one the held-out labels go to Zenodo as an embargoed record that opens automatically on the release date, so the release does not depend on me; until then anyone can send a new model's run rows on the held-out claims and I return the scores. The private part is released in full two years after dataset v1. The paper reports results on all claims and on the public split, and <code>make reproduce</code> reproduces the public-split numbers.</li>
+            </ol>
+            <h2 class="mt-10 text-white text-lg font-bold">Milestones</h2>
+            <ol class="mt-3">
+                <li>Month 1 to 2: protocol and analysis plan published on Zenodo before any claim is labeled; collection scripts; recruit reviewer candidates against the criteria above; the paid 50-claim trial picks the three reviewers and measures minutes per claim. If the trial runs well over 12 minutes per claim, I cut the claim count, not the number of reviewers.</li>
+                <li>Month 2 to 6: collect and pin claims; double labeling; third-reviewer labels on disagreements; model panel. First 6-month report at month 6.</li>
+                <li>Month 6 to 8: all lanes run, 3 runs each.</li>
+                <li>Month 8 to 10: analysis exactly as the plan says, with any departure logged and dated; dataset v1 (held-out labels excepted), harness and run data released (GitHub and Zenodo, CC BY for data and text).</li>
+                <li>Month 10 to 12: paper on Zenodo and arXiv, then submission to TMLR; instructions for scoring a new auditor on the public split; final report.</li>
+            </ol>
+            <p class="mt-3">Deliverables: the open labeled dataset (claims, commits, two full label sets and the third reviewer's labels on disagreements, panel votes; held-out labels after two years), the harness with <code>make reproduce</code>, every run row (held-out score columns after two years), and the paper, published whether the results help or hurt P1's conclusions.</p>
+        </main>
+
+        <footer class="site-footer">
+            <nav class="footer-line">
+                <a href="/support/">Support</a>
+                <span aria-hidden="true">&middot;</span>
+                <a class="js-email" rel="nofollow" href="mailto:steam-gab-shape@duck.com">Email</a>
+                <span aria-hidden="true">&middot;</span>
+                <a href="https://x.com/thebenmeadows" target="_blank" rel="me noopener">X</a>
+                <span aria-hidden="true">&middot;</span>
+                <a href="https://primal.net/p/npub1wldqfuy0yge4fvxukdm43gze2ral9dnp5avlps5a6t8q0vyv2nds84nq29" target="_blank" rel="me noopener">Nostr</a>
+                <span aria-hidden="true">&middot;</span>
+                <a href="/profiles/" aria-label="All profiles">All &rarr;</a>
+            </nav>
+            <nav class="footer-line">
+                <a href="https://github.com/TheBenMeadows/tbm" target="_blank" rel="noopener">Source</a>
+                <span aria-hidden="true">&middot;</span>
+                <a href="/mirrors/">Mirrors</a>
+                <span aria-hidden="true">&middot;</span>
+                <a href="/tech/">Tech&nbsp;Stack</a>
+                <span aria-hidden="true">&middot;</span>
+                <a href="/infra/">Infra</a>
+            </nav>
+        </footer>
+    </body>
+</html>

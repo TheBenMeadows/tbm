@@ -38,6 +38,7 @@ const PAGES = [
     { file: 'papers/essentialism/index.html', url: '/papers/essentialism/' },
     { file: 'papers/rrf-score-ceiling/index.html', url: '/papers/rrf-score-ceiling/' },
     { file: 'papers/auditor-calibration/index.html', url: '/papers/auditor-calibration/' },
+    { file: 'papers/auditor-calibration/study-plan/index.html', url: '/papers/auditor-calibration/study-plan/' },
     { file: 'art/index.html', url: '/art/' },
     { file: 'art/essentialism/index.html', url: '/art/essentialism/' },
     { file: 'art/timbre/index.html', url: '/art/timbre/' },
