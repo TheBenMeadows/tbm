@@ -263,6 +263,31 @@
         return step(0);
     }
 
+    /* Both chains are looked up independently: an outage on one chain keeps
+       the other chain's badges and is reported in `failed`. Rejects only when
+       every chain failed, so an outage is never shown as "no POAPs found". */
+    function lookupChains(addr) {
+        var chains = ['gnosis', 'eth'];
+        return Promise.all(chains.map(function (chain) {
+            return enumerate(chain, addr).then(function (list) {
+                return { chain: chain, list: list };
+            }, function (e) {
+                return { chain: chain, error: e };
+            });
+        })).then(function (results) {
+            var toks = [], failed = [];
+            results.forEach(function (r) {
+                if (r.error) {
+                    failed.push({ chain: r.chain, error: r.error.message });
+                    return;
+                }
+                r.list.forEach(function (t) { t.chain = r.chain; if (t.uri) toks.push(t); });
+            });
+            if (failed.length === chains.length) throw results[0].error;
+            return { toks: toks, failed: failed };
+        });
+    }
+
     /* ------------------------------------------------------------- zip --
        Store-only zip: images are already compressed, so deflate would buy
        nothing and cost a dependency. */
@@ -534,17 +559,20 @@
         }).then(function (t) {
             tpl = t;
             say('Looking up badges for ' + address + '…');
-            return Promise.all([enumerate('gnosis', address), enumerate('eth', address)]);
-        }).then(function (both) {
-            var toks = [];
-            both[0].forEach(function (t) { t.chain = 'gnosis'; toks.push(t); });
-            both[1].forEach(function (t) { t.chain = 'eth'; toks.push(t); });
-            toks = toks.filter(function (t) { return t.uri; });
+            return lookupChains(address);
+        }).then(function (found) {
+            var toks = found.toks;
+            var chainFails = found.failed.map(function (f) {
+                return (f.chain === 'eth' ? 'Ethereum' : 'Gnosis') + ' lookup failed: ' + f.error;
+            });
             if (!toks.length) {
-                say('No POAPs found for ' + address + ' on Gnosis or Ethereum.');
+                say(chainFails.length
+                    ? 'No POAPs found for ' + address + ' on the chain that answered. ' + chainFails.join('; ') + ' - run it again later.'
+                    : 'No POAPs found for ' + address + ' on Gnosis or Ethereum.');
                 ui.button.disabled = false;
                 return null;
             }
+            chainFails.forEach(note);
             say('Found ' + toks.length + ' badges. Saving…');
             var files = [], rows = [], fails = [];
             return pool(toks, 3, function (t) {
@@ -554,7 +582,7 @@
                     rows.forEach(function (p) {
                         if (p.preview) stalePreviews.push(p.preview);
                     });
-                    var filled = window.poapGallery(tpl, address, rows);
+                    var filled = window.poapGallery(tpl, address, rows, chainFails);
                     var clean = filled.clean;
                     var gallery = filled.html;
                     files.push({ name: 'index.html',
@@ -563,7 +591,7 @@
                                  data: new TextEncoder().encode(JSON.stringify({
                                      generated: Math.floor(Date.now() / 1000),
                                      address: address, count: clean.length,
-                                     contract: POAP, failures: fails,
+                                     contract: POAP, failures: chainFails.concat(fails),
                                      tool: 'poap-saver web',
                                      poaps: clean,
                                  }, null, 2)) });
@@ -578,6 +606,9 @@
                     ui.result.appendChild(a);
                     var doneMsg = rows.length + ' badges saved';
                     if (fails.length) doneMsg += ', ' + fails.length + ' failed - run it again later for those';
+                    var chainMsg = chainFails.length
+                        ? ' Not looked up: ' + chainFails.join('; ') + ' - run it again later for those badges.'
+                        : '';
                     showPreview(rows);
                     showCoverage(rows);
                     /* The zip is offered, not forced. Everything is already
@@ -585,11 +616,11 @@
                        unasked decides for the reader; the link is right there
                        when they want the file. */
                     if (ui.zip && ui.zip.checked) {
-                        say(doneMsg + '. Unzip the download and open index.html.');
+                        say(doneMsg + '. Unzip the download and open index.html.' + chainMsg);
                         a.click();
                     } else {
                         say(doneMsg + ' and shown below. Nothing was downloaded - ' +
-                            'use the link above to save the zip.');
+                            'use the link above to save the zip.' + chainMsg);
                     }
                     ui.button.disabled = false;
             });
