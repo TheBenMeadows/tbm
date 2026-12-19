@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="Plan by Benjamin Meadows (December 2026) for a follow-up to the auditor-calibration preprint: about 1,000 code-review claims from public repositories, two outside reviewers and a tie-breaker, auditors from Anthropic, OpenAI and Google, and a held-out split." />
+        <meta name="description" content="Plan by Benjamin Meadows (December 2026) for a follow-up to the auditor-calibration preprint: about 1,000 code-review claims from public repositories, two outside reviewers and a tie-breaker, auditor models from Anthropic, OpenAI and Google, and a held-out split." />
         <meta name="color-scheme" content="dark light" />
         <link rel="canonical" href="https://thebenmeadows.com/papers/auditor-calibration/study-plan/" />
         <link rel="alternate" type="application/atom+xml" title="Site releases" href="/feed.xml" />
@@ -12,7 +12,7 @@
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="TheBenMeadows" />
         <meta property="og:title" content="Auditor calibration on public code: study plan" />
-        <meta property="og:description" content="Plan by Benjamin Meadows (December 2026) for a follow-up to the auditor-calibration preprint: about 1,000 code-review claims from public repositories, two outside reviewers and a tie-breaker, auditors from Anthropic, OpenAI and Google, and a held-out split." />
+        <meta property="og:description" content="Plan by Benjamin Meadows (December 2026) for a follow-up to the auditor-calibration preprint: about 1,000 code-review claims from public repositories, two outside reviewers and a tie-breaker, auditor models from Anthropic, OpenAI and Google, and a held-out split." />
         <meta property="og:url" content="https://thebenmeadows.com/papers/auditor-calibration/study-plan/" />
         <meta property="og:image" content="https://thebenmeadows.com/og.png" />
         <meta property="og:image:type" content="image/png" />
@@ -22,7 +22,7 @@
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Auditor calibration on public code: study plan" />
-        <meta name="twitter:description" content="Plan by Benjamin Meadows (December 2026) for a follow-up to the auditor-calibration preprint: about 1,000 code-review claims from public repositories, two outside reviewers and a tie-breaker, auditors from Anthropic, OpenAI and Google, and a held-out split." />
+        <meta name="twitter:description" content="Plan by Benjamin Meadows (December 2026) for a follow-up to the auditor-calibration preprint: about 1,000 code-review claims from public repositories, two outside reviewers and a tie-breaker, auditor models from Anthropic, OpenAI and Google, and a held-out split." />
         <meta name="twitter:image" content="https://thebenmeadows.com/og.png" />
 
         <title>Auditor calibration on public code: study plan · TheBenMeadows</title>
@@ -57,9 +57,9 @@
         </header>
         <main class="text-neutral-400 max-w-(--breakpoint-md) mx-auto px-6 pt-8 pb-12 leading-relaxed">
             <div class="font-mono text-xs uppercase tracking-widest text-neutral-500">Study plan &middot; draft &middot; 18 Dec 2026 &middot; CC BY 4.0</div>
-            <h1 class="mt-3 text-white text-3xl font-bold" style="letter-spacing: -0.025em">Auditor calibration on other people's code: study plan</h1>
+            <h1 class="mt-3 text-white text-3xl font-bold" style="letter-spacing: -0.025em">Auditor calibration on public code: study plan</h1>
             <p class="mt-4">Benjamin Meadows &middot; Independent Researcher</p>
-            <p class="mt-4">The follow-up to <a class="text-neutral-300 underline underline-offset-4 hover:text-white transition-colors" href="/papers/auditor-calibration/">Auditor calibration on public code: study plan</a> (P1 below). This is the plan as it stands; the protocol and analysis plan go on Zenodo before any claim is labeled, and that record is the one to hold the study to.</p>
+            <p class="mt-4">The follow-up to <a class="text-neutral-300 underline underline-offset-4 hover:text-white transition-colors" href="/papers/auditor-calibration/">Calibrating Auditors of Code-Review Claims, and Auditing Their Labels</a> (P1). This is the plan as it stands; the protocol and analysis plan go on Zenodo before any claim is labeled, and that record is the one to hold the study to.</p>
 
             <h2 class="mt-10 text-white text-lg font-bold">Why</h2>
             <p class="mt-3">The oversight decision: as AI systems write and review more code, AI training and evaluation code included, people can read only a share of what gets flagged, so an auditor model's confidence decides which flags a human reads and which are dismissed. Review tools are starting to offer confidence thresholds for dismissing findings; an open pull request on Anthropic's Claude Code proposes one with a default of 80 (<a class="text-neutral-300 underline underline-offset-4 hover:text-white transition-colors" href="https://github.com/anthropics/claude-code/pull/82794" target="_blank" rel="noopener">anthropics/claude-code#82794</a>). A team that lets an auditor dismiss flags below some confidence needs to know how many real problems end up in the dismissed pile on code the auditor has not seen. P1 showed that on a small set the measurement itself (who labels, how "real" is defined, how the cases were built) moved results as much as the choice of model. This project repeats the measurement on other people's code, with labels that are not mine alone, and reports how many real findings a fixed dismiss rule throws away. If that number is high, the result says to keep human review of dismissed flags; if it is low, it says how far the review load can be cut and with what uncertainty. The study covers code-review triage only. The data and harness are public so a team can score its own auditor before trusting it with that decision.</p>
