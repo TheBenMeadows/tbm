@@ -562,6 +562,14 @@
   ],
   "zenodo": [
     {
+      "concept": "24449094",
+      "title": "Calibrating Auditors of Code-Review Claims, and Auditing Their Labels",
+      "version": "1.1",
+      "type": "publication",
+      "date": "2026-12-18",
+      "url": "https://doi.org/10.5281/zenodo.25394212"
+    },
+    {
       "concept": "23906181",
       "title": "packing-records: candidate improvements to record tables for packing, codes, energy and Thomson problems",
       "version": "1.7.0",
