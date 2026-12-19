@@ -606,7 +606,9 @@
                     ui.result.appendChild(a);
                     var doneMsg = rows.length + ' badges saved';
                     if (fails.length) doneMsg += ', ' + fails.length + ' failed - run it again later for those';
-                    if (chainFails.length) doneMsg += '. Not looked up: ' + chainFails.join('; ') + ' - run it again later for those badges';
+                    var chainMsg = chainFails.length
+                        ? ' Not looked up: ' + chainFails.join('; ') + ' - run it again later for those badges.'
+                        : '';
                     showPreview(rows);
                     showCoverage(rows);
                     /* The zip is offered, not forced. Everything is already
@@ -614,11 +616,11 @@
                        unasked decides for the reader; the link is right there
                        when they want the file. */
                     if (ui.zip && ui.zip.checked) {
-                        say(doneMsg + '. Unzip the download and open index.html.');
+                        say(doneMsg + '. Unzip the download and open index.html.' + chainMsg);
                         a.click();
                     } else {
                         say(doneMsg + ' and shown below. Nothing was downloaded - ' +
-                            'use the link above to save the zip.');
+                            'use the link above to save the zip.' + chainMsg);
                     }
                     ui.button.disabled = false;
             });
