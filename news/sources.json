@@ -2,6 +2,15 @@
   "_comment": "Written by scripts/fetch-news.mjs (daily, .github/workflows/news-refresh.yml). Do not edit by hand: hand-written entries, the skip and hide lists and text overrides live in news/entries.json.",
   "releases": [
     {
+      "repo": "mdws-org/wowlet",
+      "tag": "v5.1.5-mdws.1",
+      "name": "wowlet 5.1.5-mdws.1",
+      "date": "2026-12-21",
+      "published": "2026-12-21T20:33:34Z",
+      "url": "https://github.com/mdws-org/wowlet/releases/tag/v5.1.5-mdws.1",
+      "notes": "wowlet 5.1.5 for macOS on Apple Silicon, built by CI from `08f9e04e`. The dmg is signed with a Developer ID (Benjamin Meadows, team CY9SLX2KFM) and notarized by Apple, so Gatekeeper opens it without a warning. Drag the app to your Applications folder before you open it.\n\nThis release brings the fork up to upstream wowlet 5.1.5. Upstream's changes from 5.1.0 to 5.1.5 are listed at https://github.com/wownero/wowlet/releases.\n\nChanges in this fork since v5.0.3-mdws.1:\n\n- The seed recovery dialog (find a missing word) tries the Wownero polyseed coin ID and then the Monero one, so it finds seeds made by wowlet up to 5.1.5 as well as seeds from official Wownero tools (#13).\n- Pending transactions are re-relayed according to the multi-broadcast setting.\n- In-app issue reports go to this fork.\n- The wallet connects on a Mac with no local node. On macOS 27 a port check reported closed ports as open, so the bundled Tor never started (#14; the same fault Feather fixed in feather-wallet/feather#336).\n\nStill different from upstream: wowlet and Feather Wallet run together (own instance lock, Tor port 19460), and new polyseed wallets use the Wownero coin ID.\n\nSHA-256 of `wowlet-5.1.5-arm64.dmg`: "
+    },
+    {
       "repo": "TheBenMeadows/tbm",
       "tag": "2026.12.15",
       "name": "2026.12.15",
@@ -1615,6 +1624,49 @@
     ]
   },
   "siteWeeks": [
+    {
+      "repo": "TheBenMeadows/benjaminmeadows.com",
+      "week": "2026-12-14",
+      "date": "2026-12-19",
+      "pulls": [
+        24
+      ],
+      "announce": false,
+      "title": "",
+      "summary": "",
+      "note": "failed: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"",
+      "tries": 1
+    },
+    {
+      "repo": "mdws-org/abx-explorer",
+      "week": "2026-12-14",
+      "date": "2026-12-15",
+      "pulls": [
+        39
+      ],
+      "announce": false,
+      "title": "",
+      "summary": "",
+      "note": "failed: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"",
+      "tries": 1
+    },
+    {
+      "repo": "mdws-org/everybadge",
+      "week": "2026-12-14",
+      "date": "2026-12-20",
+      "pulls": [
+        37,
+        36,
+        35,
+        34,
+        33
+      ],
+      "announce": false,
+      "title": "",
+      "summary": "",
+      "note": "failed: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"",
+      "tries": 1
+    },
     {
       "repo": "mdws-org/abx-explorer",
       "week": "2026-12-07",
