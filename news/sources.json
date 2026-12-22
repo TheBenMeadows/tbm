@@ -2,6 +2,24 @@
   "_comment": "Written by scripts/fetch-news.mjs (daily, .github/workflows/news-refresh.yml). Do not edit by hand: hand-written entries, the skip and hide lists and text overrides live in news/entries.json.",
   "releases": [
     {
+      "repo": "mdws-org/freewallet-desktop",
+      "tag": "v2.2.1",
+      "name": "FreeWallet 2.2.1",
+      "date": "2026-12-22",
+      "published": "2026-12-22T14:21:44Z",
+      "url": "https://github.com/mdws-org/freewallet-desktop/releases/tag/v2.2.1",
+      "notes": "\n- Unlocking the wallet no longer freezes the window for a second or more. The password check now uses the runtime's native PBKDF2 and gives the same result as before, so every existing wallet and backup file opens unchanged.\n- New wallets, password changes and backup files use 600,000 PBKDF2 rounds, up from 310,000. An existing wallet is re-saved at 600,000 the next time its password unlocks it; the new record is checked before it replaces the old one. Version 2.2.0 can still open a wallet written at 600,000 rounds, more slowly.\n\n"
+    },
+    {
+      "repo": "mdws-org/freewallet-desktop",
+      "tag": "v2.2.0",
+      "name": "FreeWallet 2.2.0",
+      "date": "2026-12-21",
+      "published": "2026-12-21T22:30:22Z",
+      "url": "https://github.com/mdws-org/freewallet-desktop/releases/tag/v2.2.0",
+      "notes": "\n- Reducing an asset description to text no longer fetches images named in it. The description was parsed into a detached element, which still loads an `<img>`.\n- A `https://youtube.com/embed/` video (without `www`) plays; the frame policy listed only `www.youtube.com`, so it was blocked.\n- The Automatic Donation System is off by default, and the agreement dialog at first start is gone. A wallet donates only after a setting other than Disabled is chosen in Settings, Preferences. An install that was on the old default (Enabled, never changed) stops donating; a percentage setting chosen earlier is kept.\n- Merged upstream FreeWallet 2.1.0 (jdogresorg/freewallet-desktop `662b09c`): Taproot addresses and sends, bitcoinjs-lib 6.1.8, text-only tooltips, hardware wallet, DEX, MPMA and dispenser fixes, SoChain v3 balance lookups. Upstream's own entry is under Upstream releases below.\n\n"
+    },
+    {
       "repo": "mdws-org/wowlet",
       "tag": "v5.1.5-mdws.1",
       "name": "wowlet 5.1.5-mdws.1",
@@ -1635,7 +1653,7 @@
       "title": "",
       "summary": "",
       "note": "failed: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"",
-      "tries": 1
+      "tries": 2
     },
     {
       "repo": "mdws-org/abx-explorer",
@@ -1648,7 +1666,7 @@
       "title": "",
       "summary": "",
       "note": "failed: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"",
-      "tries": 1
+      "tries": 2
     },
     {
       "repo": "mdws-org/everybadge",
@@ -1665,7 +1683,7 @@
       "title": "",
       "summary": "",
       "note": "failed: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"",
-      "tries": 1
+      "tries": 2
     },
     {
       "repo": "mdws-org/abx-explorer",
