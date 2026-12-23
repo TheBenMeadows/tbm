@@ -203,6 +203,10 @@ Audio clips: [Garga, 38 seconds](/blog/media/proof-collective-final-artwork/town
 
 ![Screenshot. PROOF's written summary of the town hall, posted in Discord by its community lead. Screenshot sent to me by a holder (the times shown are US Eastern), April 17, 2024: December 2024 and beyond: We're committing to the original concept of a 1:1 free burn/claim of artwork. We are reserving a large part of the budget to commission a great artist, or group of artists for this work. We'll celebrate the reveal at a large event at Art Basel Miami in December. This artwork will also be your pass to a new community. Back to basics; no promises.](/blog/media/proof-collective-final-artwork/r32.webp)
 
+[Open the screenshot at full size](/blog/media/proof-collective-final-artwork/r32.webp)
+
 **R33** · February 29, 2024 · Felix Eunson, PROOF's general manager at Yuga, to the Collective in Discord. Screenshot sent to me by a holder (the times shown are US Eastern)
 
 ![Screenshot. Felix Eunson, PROOF's general manager at Yuga, to the Collective in Discord. Screenshot sent to me by a holder (the times shown are US Eastern), February 29, 2024: The short version is: Proof Collective is going to get MORE attention moving forward, not less. Yuga made a huge investment in purchasing Proof and the Collective is at the core of it.](/blog/media/proof-collective-final-artwork/r33.webp)
+
+[Open the screenshot at full size](/blog/media/proof-collective-final-artwork/r33.webp)
