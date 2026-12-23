@@ -17,6 +17,10 @@ Yuga Labs announced the PROOF acquisition on February 16, 2024. Greg Solano (Gar
 
 On April 17, 2024, two months after the acquisition, PROOF held a town hall for the Collective on Discord and posted its recap that night: "In December 2024, your pass will turn into art by a top artist, or artists. We'll be reserving a large part of our budget to commission something you'll be proud to collect." The same recap listed "1 super-charged Grails and IRL event in September." [[Grails::PROOF's series of art releases for pass holders. Each season, holders minted works by well-known artists without knowing who made which piece until afterwards. There were five seasons]] was the other big thing the pass was for. [R03, R04]
 
+After this post went up, another holder sent me a recording of that town hall and a screenshot of PROOF's own written summary of it, which says "Attached is the recorded session." (The quotes from the recording come from a machine transcript that I checked by ear, and the times are where each quote starts.) Garga spoke early in the call. He said he had "stepped back into the CEO spot," and later (5:53): "that moment where the PROOF pass transforms into a long-form generative art collection. I think that's a super powerful moment for us all to be working towards." Later in the call Eli introduced "the finale artwork" (17:32): "Greg mentioned it. We're spending a lot of time on this. We've already begun." He described the plan as "each PROOF pass will be redeemable one-to-one for a great, almost certainly generative art piece," said "we have the budget and the resources to go really big here," and said they were "planning to program that finale artwork, that redemption process around Art Basel, Miami." [R31]
+
+PROOF's written summary that day said: "We're committing to the original concept of a 1:1 free burn/claim of artwork. We are reserving a large part of the budget to commission a great artist, or group of artists for this work." (That paragraph ends "Back to basics; no promises." On the recording, Eli says "we're making no other promises in terms of the composition of that community in 2025.") [R32]
+
 When the Collective moved to a new Discord in May 2024, the welcome post kept the December timing and described a [[burn to claim::you give up the pass token for good and receive the new artwork token in its place]]: "In December, Pass holders will be able to burn to claim a piece of artwork that will be featured at an event in Art Basel in Miami." In August, Eli Scheinman (Head of Art at PROOF, then Director of Art at Yuga) wrote: "No changes to the end of year plans with passes converting into an artwork + continuing as a community as we evolve PROOF in 2025." [R05, R06]
 
 ## November 12, 2024
@@ -69,7 +73,7 @@ So, to Yuga Labs, Michael Figge and Greg Solano:
 2) If yes, when? If it has been canceled, will you say so publicly?
 3) Was an artist commissioned, and what can you tell holders about the current status of the work Eli described in November 2024?
 
-I have the April 17, 2024 recap. If anyone saved a recording of that town hall, or a separate written overview of it, I would like a copy.
+Update, December 23, 2026: this post used to end by asking for a recording of the April 17, 2024 town hall. A holder sent one the same day, along with a screenshot of PROOF's written summary, and both are now quoted above.
 
 ## Receipts
 
@@ -188,3 +192,7 @@ Each number matches the bracketed numbers above. The Discord links only open for
 **R29** · December 30, 2021 · PROOF Collective pass page, earliest archived capture · [Link](https://web.archive.org/web/20211230025500/https://collective.proof.xyz/)
 
 **R30** · November 21, 2022 · PROOF Terms of Use, "PROOF Collective NFT Perks" (archived December 2, 2022; the same clause is at proof.xyz/terms/proof-collective today) · [Link](https://web.archive.org/web/20221202071305/https://www.proof.xyz/terms)
+
+**R31** · April 17, 2024 · Recording of the PROOF Collective town hall (54 minutes; PROOF's written summary says "Attached is the recorded session"). Garga from 5:53, Eli from 17:32. Sent to me by a holder
+
+**R32** · April 17, 2024 · PROOF's written summary of the town hall, from a screenshot a holder sent me. I have not re-opened the original post myself
