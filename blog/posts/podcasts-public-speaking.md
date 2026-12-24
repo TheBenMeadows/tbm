@@ -25,7 +25,7 @@ May 30, 2026 - Article by Alison Bailin Batz
 **"THE WEB3 SUMMIT"**
 December 15-17, 2025 - X Live Broadcast, three days - Host: [The Digital Asset Museum](https://x.com/theDAMmuseum)
 
-Three days of artists, builders, collectors and traders, streamed live on X. I was on a panel each day, about fifteen minutes on mic per day: Day 1 alongside [Jared Paz](https://x.com/jared_poz) and [Woodificould](https://x.com/woodificouldart), and Day 3 with Jared, [IWannabee](https://x.com/IWannabeeNFT) and [SatoshisMom](https://x.com/SatoshisMom).
+Three days of artists, builders, collectors and traders, streamed live on X. I was on a panel each day, about fifteen minutes on mic per day: Day 1 alongside [Jared Poz](https://x.com/jared_poz) and [Woodificould](https://x.com/woodificouldart), Day 2 on art discovery, art displays and collecting vs gambling with Lanett and Stephen Santoro, and Day 3 with Jared and [IWannabee](https://x.com/IWannabeeNFT). [SatoshisMom](https://x.com/SatoshisMom) was the summit's MC.
 
 - [Day 1 Recording](https://x.com/i/broadcasts/1OwGWeOVmBQxQ) (315 min. mark)
 - [Day 2 Recording](https://x.com/i/broadcasts/1OyJAjyLgOqxb) (252 min. mark)

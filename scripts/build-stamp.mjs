@@ -37,6 +37,7 @@ const PAGES = [
     "papers/essentialism/index.html",
     "papers/rrf-score-ceiling/index.html",
     "papers/auditor-calibration/index.html",
+    "papers/auditor-calibration/study-plan/index.html",
     "art/index.html",
     "art/essentialism/index.html",
     "search/index.html",

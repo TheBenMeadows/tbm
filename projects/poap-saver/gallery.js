@@ -8,16 +8,28 @@
    (preview blob: URLs) are dropped, since they mean nothing in the archive. */
 (function (root) {
     'use strict';
-    function poapGallery(tpl, address, rows) {
+    function esc(s) {
+        return String(s).replace(/[&<>"]/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+    }
+    /* missing: chain lookups that failed during the rescue ("Ethereum lookup
+       failed: ..."). The archive names them so it never reads as complete. */
+    function poapGallery(tpl, address, rows, missing) {
         var clean = rows.map(function (p) {
             var c = {}, k;
             for (k in p) if (k !== 'preview') c[k] = p[k];
             return c;
         });
         var data = JSON.stringify(clean).replace(/</g, '\\u003c');
+        var notice = missing && missing.length
+            ? '<p class="meta"><strong>Not included:</strong> ' + esc(missing.join('; ')) +
+              '. Run POAP Saver again for these badges.</p>'
+            : '';
         var html = tpl
             .replace(/__ADDRESS__/g, address)
             .replace(/__COUNT__/g, String(clean.length))
+            .replace('__MISSING__', function () { return notice; })
             .replace('__DATA__', function () { return data; });
         return { clean: clean, html: html };
     }

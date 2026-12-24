@@ -104,7 +104,7 @@ I'm not sure how I feel about this being the piece [that got me into the 787 Upd
 
 [1st Solo FakeRareDecal](https://x.com/TheBenMeadows/status/1650950665970266112) (April 2023) - [A ripcache and Daft Punk inspired piece!](https://x.com/TheBenMeadows/status/1650950672043614210)
 
-[Async Art "Forever Supper" Expansion Pack](https://x.com/AsyncArt/status/1663625726443003908) (May 2023) - Created an official expansion pack ("Neon Dream") in conjunction with InPeak.
+[Async Art "Forever Supper" Expansion Pack](https://x.com/AsyncArt/status/1663625726443003908) (May 2023) - Created an official expansion pack ("Neon Dreams") in conjunction with InPeak.
 
 [Most Recent Tezos Collection](https://x.com/TheBenMeadows/status/1668733127924252673) (7/13/2023) - Twelve abstract and glitch pieces.
 
