@@ -3,12 +3,30 @@
   "releases": [
     {
       "repo": "mdws-org/squint",
+      "tag": "v1.0.0",
+      "name": "Squint 1.0.0",
+      "date": "2026-12-24",
+      "published": "2026-12-24T04:59:49Z",
+      "url": "https://github.com/mdws-org/squint/releases/tag/v1.0.0",
+      "notes": "Squint 1.0 fixes the recipe file format and the command line for every 1.x release. [docs/COMPATIBILITY.md](https://github.com/mdws-org/squint/blob/main/docs/COMPATIBILITY.md) says what is promised and what is not. The application works as it did in 0.10.1.\n\n## Changed on the command line\n\nThese can break a script written for 0.10. Each is refused with exit code 2 and one line naming the flag, before the image is opened.\n\n- A value outside a flag's range is refused, where it used to be clamped, ignored or fail later. The ranges are the recipe file's: `--target` 30 to 100, `--quality` 1 to 100, `--probes` 1 or more, `--png-quality` -1 to 100, `--max-dimension` 16 to 65535. For no size cap leave `--max-dimension` out (0 is refused); for a lossless PNG use `--png-quality -1` (other negative numbers are refused).\n- A flag given twice is refused. The last one used to win.\n- A flag the mode has no use for is refused, where it used to be ignored: `--target` and `--probes` outside quality mode, `--quality` in quality mode, and every encoding flag with `--mode strip`.\n\n## Added\n\n- `squint --help` and `squint --version`.\n"
+    },
+    {
+      "repo": "mdws-org/squint",
       "tag": "v0.10.0",
       "name": "Squint 0.10.0",
       "date": "2026-12-23",
       "published": "2026-12-23T14:11:25Z",
       "url": "https://github.com/mdws-org/squint/releases/tag/v0.10.0",
       "notes": "Convert to AVIF keeps HDR, 16-bit PNGs stay 16-bit, recipes, JPEG 2000 pictures inside PDFs, and a command line for Linux and Windows.\n\nHDR in AVIF. Convert to AVIF keeps an iPhone photograph's HDR gain map, as Shrink already did for JPEG. When the gain map cannot be carried, the picture is converted without it and reported as \"HDR removed\". Shrink for Email and Shrink for Social still drop HDR.\n\n16-bit PNG. A 16-bit PNG stays 16-bit and is always written losslessly. Earlier versions quantized it to an eight-bit palette in Shrink and Shrink to a Quality Target.\n\nRecipes. A recipe is a treatment with a name: a mode, a format and their numbers, in a text file of `key = value` lines. Shrink for Email and Shrink for Social are the two built in. Put your own in `~/Library/Application Support/Squint/Recipes/` and the window lists them after the six built-in treatments; the command line takes `--recipe`. The format is in `docs/recipes.md`.\n\nJPEG 2000 inside PDFs. Shrink and Shrink to a Quality Target re-encode a JPEG 2000 picture inside a PDF as a JPEG when it is plain: eight bits a channel, sRGB or grey, with no palette, alpha or embedded profile. Any other JPEG 2000 picture is left as i"
+    },
+    {
+      "repo": "mdws-org/squint",
+      "tag": "v0.10.1",
+      "name": "Squint 0.10.1",
+      "date": "2026-12-23",
+      "published": "2026-12-23T22:52:27Z",
+      "url": "https://github.com/mdws-org/squint/releases/tag/v0.10.1",
+      "notes": "## Changed\n\n- SVG files are drawn with resvg 0.51. Text is drawn the same as before. Blurs and drop shadows can differ slightly: in a test picture the largest difference was 15 levels out of 255 in the blurred areas.\n\n## Not in this release\n\n- No change to HDR handling. Remove Location Data in 0.10.0 was checked on iPhone HEIC photos, including one edited in Photos, and on ProRAW files: the HDR of each was unchanged afterwards.\n\n## Under the hood\n\n- Fuzz targets for the recipe validator and the JPEG 2000 picture path in PDFs.\n"
     },
     {
       "repo": "mdws-org/freewallet-desktop",
