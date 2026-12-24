@@ -57,7 +57,7 @@ expect(300 - 72 === 228, "228 = 300 - 72");
 // when the post is updated to a later version. The post states no certificate count: the
 // repository's own READMEs gave two different ones at this commit.
 const PR = { files: 7634, tables: "eleven", version: "1.7" };
-for (const s of [`holds ${PR.files.toLocaleString("en-US")} files`, `${PR.tables} public record tables`, `As of version ${PR.version}`,
+for (const s of [`holds ${PR.files.toLocaleString("en-US")} record files`, `${PR.tables} public record tables`, `As of version ${PR.version}`,
                  "2, 3, 4, 5, 6, 8, 9 and 10 points", "best distance, 3/4"]) {
   expect(post.includes(s), `post says "${s}"`);
 }

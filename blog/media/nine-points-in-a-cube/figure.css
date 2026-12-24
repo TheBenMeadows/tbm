@@ -9,7 +9,7 @@ figure[data-post-figure] { margin: 2rem 0; }
 .c9-ink { fill: #f5f5f5; }
 .c9-accent { fill: #7b96ff; }
 .c9-live { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline; justify-content: center; min-height: 1.6em; margin-top: 0.25rem; font-variant-numeric: tabular-nums; text-align: center; color: #a3a3a3; font-size: 0.9em; }
-.c9-text { height: 7.5em; margin: 0.75rem auto 0; max-width: 34rem; }
+.c9-text { height: 9em; margin: 0.75rem auto 0; max-width: 34rem; }
 .c9-bar { display: flex; align-items: center; gap: 1.25rem; justify-content: center; margin-top: 0.25rem; font-variant-numeric: tabular-nums; color: #a3a3a3; font-size: 0.9em; }
 .c9-nav, .c9-run { font: inherit; padding: 0.15rem 0.1rem; border: 0; border-bottom: 1px solid #525252; background: none; color: inherit; cursor: pointer; }
 .c9-nav:hover, .c9-run:hover, .c9-nav:focus-visible, .c9-run:focus-visible { color: #f5f5f5; border-bottom-color: currentColor; }

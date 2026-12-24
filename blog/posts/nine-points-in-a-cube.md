@@ -23,22 +23,22 @@ I do not need a proof to see that the 228 runs fell short. One better run shows 
 
 ## The records
 
-That is the position every file in packing-records is in. As of version 1.7 it holds 7,634 files. Each is an arrangement (points on a sphere, balls in a ball, spheres in a cube, subspaces) or a code, each came out of a numerical search (some started from an arrangement already posted for that row), and each beat the entry that one of eleven public record tables listed when it was checked. Four things can be on record about a file:
+That is the position every record in packing-records is in. As of version 1.7 it holds 7,634 record files, one for each table row it covers. Each is an arrangement (points on a sphere, balls in a ball, spheres in a cube, lines, subspaces) or a code, each came out of a numerical search (some started from an arrangement already posted for that row or a nearby one), and each beat the entry that one of eleven public record tables listed when it was checked. Four things can be on record about a file:
 
 1) The search found it.
-2) The checker in the repository recomputed its value and compared it with a saved copy of the table.
-3) The table's keeper accepted it, or has not answered yet, or now lists something equal or better.
-4) For some of them, [[Lean::a programming language and proof assistant, where a proof is a program that the computer checks line by line]] has checked a certificate that an arrangement with that value exists.
+2) The checker in the repository recomputes its value and compares it with a saved copy of the table.
+3) The table's keeper lists it (or the keeper's test server accepted it), or has not listed it yet, or now lists something equal or better.
+4) For some of them, [[Lean::a proof assistant, a program that checks every step of a proof written in its language]] has checked a certificate that an arrangement or code with that value exists.
 
 None of these rules out a better arrangement. For nine points in a cube, something does.
 
 ## The argument
 
-J. Schaer settled this case in [1966](https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/on-the-densest-packing-of-spheres-in-a-cube/C26EE16A299209D61DE00D8A621AA3B5). This is the argument as the Lean proof runs it. Suppose nine points in the cube are all at least √3/2 (about 0.866) apart.
+J. Schaer proved in [1966](https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/on-the-densest-packing-of-spheres-in-a-cube/C26EE16A299209D61DE00D8A621AA3B5) that the corners and the centre are the best arrangement. This is the argument as the Lean proof runs it, which also shows it is the only one. Suppose nine points in the cube are all at least √3/2 (about 0.866) apart.
 
 1) Cut the cube into eight [[half-cubes::the eight smaller cubes with sides of length 1/2 that you get by cutting the cube in half three ways]], and give each point one of them: a coordinate of exactly 1/2 counts as the low side. With nine points and eight half-cubes, two points share one.
 2) Two points in the same half-cube are at most its diagonal apart, √3/2. So those two are exactly √3/2 apart, which means they differ by 1/2 in every coordinate. Two coordinates on the high side (above 1/2 and at most 1) differ by less than 1/2, so the pair is in the half-cube at the corner (0, 0, 0), on opposite corners of it.
-3) Pick any corner of the cube. Mirroring the nine points in one, two or all three of the cube's middle planes moves that corner to (0, 0, 0), and the mirrored points are again nine points at least √3/2 apart, so steps 1 and 2 apply to them. Mirroring back, the half-cube at the corner I picked holds such a pair. So the half-cube at every corner does.
+3) Pick any other corner of the cube. Mirroring the nine points in one, two or all three of the cube's middle planes moves that corner to (0, 0, 0), and the mirrored points are again nine points at least √3/2 apart, so steps 1 and 2 apply to them. Mirroring back, the half-cube at the corner I picked holds such a pair. So the half-cube at every corner does.
 4) A half-cube has four diagonals. One goes from a corner of the cube to its centre, and the other three each join the middle of an edge to the centre of a face.
 5) If the centre is not one of the nine points, then at every corner one point is the centre of a face through that corner. One face centre serves only the four corners of its face, so at least two face centres are points. Two neighbouring face centres are √2/2 (about 0.707) apart, which is too close. Take two opposite ones as the centres of the floor and the ceiling. Any other point is at most 1/2 above or below the nearer of the two, and at most 1/2 away from it in each sideways direction, so to be √3/2 from it the point has to be exactly 1/2 away in all three: halfway up one of the four vertical edges. That leaves four places for the other seven points, and two points in the same place are not √3/2 apart.
 6) So the centre is one of the points. Every point of the cube is at most √3/2 from the centre, and only the corners are exactly that far, so the other eight points are the eight corners. That arrangement does work: each corner is √3/2 from the centre, and two corners are at least 1 apart.
@@ -47,4 +47,4 @@ J. Schaer settled this case in [1966](https://www.cambridge.org/core/journals/ca
 
 I had this checked in Lean. The theorem is `isUniqueMaxMinDist_nine` in [Cube9Unique.lean](https://github.com/TheBenMeadows/packing-records/blob/main/lean/Packing/Cube9Unique.lean). It states that nine points in the unit cube that are all at least √3/2 apart are the centre and the eight corners, and its proof follows the six steps above.
 
-The repository has proofs of this kind for 2, 3, 4, 5, 6, 8, 9 and 10 points in a cube. For 10 points Lean has the best distance, 3/4, and not yet that only one arrangement reaches it.
+The repository has proofs of this kind for 2, 3, 4, 5, 6, 8, 9 and 10 points in a cube. For 10 points Lean has the best distance, 3/4, and does not yet say whether only one arrangement reaches it.

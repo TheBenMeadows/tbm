@@ -175,7 +175,7 @@
     },
     {
       key: "faces",
-      text: "Mirroring the nine points in one, two or all three middle planes moves any corner to that one, so the same holds at all eight corners. If the centre is not one of the points, then at each corner one point is the centre of a face through it. One face centre serves four corners, so at least two are points.",
+      text: "Mirroring the nine points in one, two or all three middle planes moves any other corner to that one, so the same holds at all eight corners. If the centre is not one of the points, then at each corner one point is the centre of a face through it. One face centre serves four corners, so at least two are points.",
       draw(g) {
         cube(g);
         FACE_CENTRES.forEach((p) => dot(g, p, "c9-ink", 3.6));
