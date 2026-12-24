@@ -50,6 +50,7 @@ for (const s of ["300 random starts", "In 72 of them", "within 0.01 of the corne
   expect(post.includes(s), `post says "${s}"`);
 }
 expect(300 - 72 === 228, "228 = 300 - 72");
+expect(2 ** 13 === 8192 && post.includes("8,192 times as strong"), "halving the distance multiplies a 1/r^13 force by 8,192");
 
 // Figures about the packing-records repository. They are a snapshot, read from its
 // cells.csv and README at commit 33fc2b5 (2026-12-20, version 1.7); this build cannot
