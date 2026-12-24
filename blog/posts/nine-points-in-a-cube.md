@@ -1,40 +1,40 @@
 ---
 title: "Nine points in a cube"
-date: 2026-11-24
+date: 2026-12-24
 tags: [Mathematics, Technology]
 related: [/papers/]
 image: /blog/media/nine-points-in-a-cube/still.webp
 figure: figure
 image_alt: "A cube drawn in thin gray lines, with a dot at each of its eight corners and one at its centre."
-description: "The packing-records repository holds 7,620 arrangements that each beat an entry in one of nine public record tables when it was checked, and none of the checks on them proves one is the best possible. What a search, a checker, a keeper and a Lean certificate each establish, and what it takes to prove an arrangement is the best, shown on nine points in a cube."
+description: "A search for the best way to place nine points in a cube stopped at 0.720, then 0.707, then 0.866. Whether the third run found the answer is a question the search cannot settle, and it is the same question every file in my packing-records repository leaves open. The argument that settles it for nine points, and the Lean proof that checks it."
 ---
 
-Version 1.6 of [packing-records](https://github.com/TheBenMeadows/packing-records) holds 7,620 arrangement files, one for each table row it covers (points on a sphere, balls in a ball, spheres in a cube, subspaces). Each came out of a numerical search, some of them started from an arrangement already posted for that row, and each beat the entry that one of nine public record tables listed when it was checked. None of the checks on these files proves that an arrangement is the best possible. The repository does have a few cases where that is proved, and the largest one where the best arrangement is also proved to be the only one is nine points in a cube: place nine points in a cube with sides of length 1 so that the closest two are as far apart as possible. The figure steps through it.
+I put nine points in a cube with sides of length 1 and ran a search that moves them so the closest two end up as far apart as it can get them. The first run stopped with the closest two points 0.720 apart. The second stopped at 0.707. The third reached 0.866. The figure runs those three searches, and then steps through whether the third one found the answer.
 
 [[figure]]
 
-## What a file shows
-
-As of version 1.6 there are four things on record about a file:
-
-1) The search found it.
-2) The checker in the repository recomputes its value and compares it with a saved copy of the table. It uses exact rational arithmetic for the distance tables. The harmonic energy table needs a real power, so there it uses 60 significant digits.
-3) What the table's keeper did with it: 6,377 files are accepted (the keeper lists the file or the keeper's test server accepted it), 457 are pending, and 786 are not listed, because the keeper's table now holds an equal or better value.
-4) For some files, a certificate in [[Lean::a programming language and proof assistant, where a proof is a program that the computer checks line by line]]: Lean has checked that an arrangement with that value exists. There are certificates for 2,489 [[cells::a cell is one row of one table]], and 1,102 of them are for the file that is in the repository now (the other 1,387 files have been replaced by better ones since).
-
-None of these rules out a better arrangement. The tables list the best values their keepers have. Three of them mark the rows where the best is proved, and the repository's rules leave those rows out.
-
 ## The search
 
-The first step of the figure is a small version of one of the searches behind the repository (Riesz-energy relaxation from random starts): every pair of points pushes apart with a force that grows very fast as they get close (the inverse 13th power of the distance). At each of 600 steps, every point moves one fixed small step in the direction of its total push, and a coordinate that would leave the cube is set back to the wall.
+Every pair of points pushes apart with a force that grows very fast as they get close (the inverse 13th power of the distance). At each of 600 steps, every point moves one fixed small step in the direction of its total push, and a coordinate that would leave the cube is set back to the wall. It is a small version of one of the searches behind my [packing-records](https://github.com/TheBenMeadows/packing-records) repository (Riesz-energy relaxation from random starts).
 
-I ran it from 300 random starts. In 72 of them the nine points ended within 0.01 of the corners and the centre, with the closest two between 0.865 and 0.866 apart (the search stops a little short of the exact arrangement). The other 228 stopped at arrangements where the closest two points are nearer, about 0.72 apart in the typical run. The figure runs starts 12, 13 and 14 of that list, which end at 0.720, 0.707 and 0.866.
+I ran it from 300 random starts. In 72 of them the nine points ended within 0.01 of the corners and the centre of the cube, with the closest two between 0.865 and 0.866 apart (the search stops a little short of the exact arrangement). The other 228 stopped at arrangements where the closest two points are nearer, about 0.72 apart in the typical run. The figure runs starts 12, 13 and 14 of that list, which end at 0.720, 0.707 and 0.866.
 
-I do not need a proof to see that the 228 runs fell short. One better run shows that. The runs point at the corners and the centre. What 300 runs cannot rule out is an arrangement that beats the corners and the centre, or a different one that ties them. A record file leaves the same question open.
+I do not need a proof to see that the 228 runs fell short. One better run shows that. The runs point at the corners and the centre. What 300 runs cannot rule out is an arrangement that beats the corners and the centre, or a different one that ties them.
+
+## The records
+
+That is the position every file in packing-records is in. As of version 1.7 it holds 7,634 files. Each is an arrangement (points on a sphere, balls in a ball, spheres in a cube, subspaces) or a code, each came out of a numerical search (some started from an arrangement already posted for that row), and each beat the entry that one of eleven public record tables listed when it was checked. Four things can be on record about a file:
+
+1) The search found it.
+2) The checker in the repository recomputed its value and compared it with a saved copy of the table.
+3) The table's keeper accepted it, or has not answered yet, or now lists something equal or better.
+4) For some of them, [[Lean::a programming language and proof assistant, where a proof is a program that the computer checks line by line]] has checked a certificate that an arrangement with that value exists.
+
+None of these rules out a better arrangement. For nine points in a cube, something does.
 
 ## The argument
 
-The answer, and the proof that it is the best, are J. Schaer's, from [1966](https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/on-the-densest-packing-of-spheres-in-a-cube/C26EE16A299209D61DE00D8A621AA3B5). This is the argument as the Lean proof runs it. Suppose nine points in the cube are all at least √3/2 (about 0.866) apart.
+J. Schaer settled this case in [1966](https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/on-the-densest-packing-of-spheres-in-a-cube/C26EE16A299209D61DE00D8A621AA3B5). This is the argument as the Lean proof runs it. Suppose nine points in the cube are all at least √3/2 (about 0.866) apart.
 
 1) Cut the cube into eight [[half-cubes::the eight smaller cubes with sides of length 1/2 that you get by cutting the cube in half three ways]], and give each point one of them: a coordinate of exactly 1/2 counts as the low side. With nine points and eight half-cubes, two points share one.
 2) Two points in the same half-cube are at most its diagonal apart, √3/2. So those two are exactly √3/2 apart, which means they differ by 1/2 in every coordinate. Two coordinates on the high side (above 1/2 and at most 1) differ by less than 1/2, so the pair is in the half-cube at the corner (0, 0, 0), on opposite corners of it.
@@ -45,6 +45,6 @@ The answer, and the proof that it is the best, are J. Schaer's, from [1966](http
 
 ## The proof
 
-I had this checked in Lean. The theorem is `isUniqueMaxMinDist_nine` in [Cube9Unique.lean](https://github.com/TheBenMeadows/packing-records/blob/main/lean/Packing/Cube9Unique.lean). It states that nine points in the unit cube that are all at least √3/2 apart are the centre and the eight corners, and its proof follows the six steps above through the lemmas `pair_low`, `pair_at`, `face_at`, `no_two_faces` and `exists_centre`. It uses only Lean's three standard axioms.
+I had this checked in Lean. The theorem is `isUniqueMaxMinDist_nine` in [Cube9Unique.lean](https://github.com/TheBenMeadows/packing-records/blob/main/lean/Packing/Cube9Unique.lean). It states that nine points in the unit cube that are all at least √3/2 apart are the centre and the eight corners, and its proof follows the six steps above.
 
 The repository has proofs of this kind for 2, 3, 4, 5, 6, 8, 9 and 10 points in a cube. For 10 points Lean has the best distance, 3/4, and not yet that only one arrangement reaches it.
