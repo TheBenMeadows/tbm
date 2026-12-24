@@ -9,13 +9,15 @@ image_alt: "A cube drawn in thin gray lines, with a dot at each of its eight cor
 description: "A search for the best way to place nine points in a cube stopped at 0.720, then 0.707, then 0.866. Whether the third run found the answer is a question the search cannot settle, and it is the same question every file in my packing-records repository leaves open. The argument that settles it for nine points, and the Lean proof that checks it."
 ---
 
-I put nine points in a cube with sides of length 1 and ran a search that moves them so the closest two end up as far apart as it can get them. The first run stopped with the closest two points 0.720 apart. The second stopped at 0.707. The third reached 0.866. The figure runs those three searches, and then steps through whether the third one found the answer.
+This is about one small [[packing problem::a problem that asks how to fit a number of things into a space as well as possible. Here the things are points, and "well" means keeping them far apart]]: put nine points in a cube with sides of length 1 so that the closest two are as far apart as possible. The best arrangement is the eight corners plus the centre, where every corner is √3/2 (about 0.866) from the centre. J. Schaer proved that in 1966. I ran a computer search for it, which found it in 72 of 300 tries, and I had the full argument, including that no other arrangement does as well, checked by [[Lean::a proof assistant, a program that checks every step of a proof written in its language]]. I am writing it up because my [packing-records](https://github.com/TheBenMeadows/packing-records) repository holds 7,634 results that came out of searches like this one, for problems where no proof says what the best answer is, and nine points is a case small enough to show what a search tells you and what it does not.
+
+I ran the search three times to start. The first run stopped with the closest two points 0.720 apart. The second stopped at 0.707. The third reached 0.866. The figure runs those three searches, and then steps through the argument that the third one found the answer.
 
 [[figure]]
 
 ## The search
 
-Every pair of points pushes apart with a force that grows very fast as they get close (the inverse 13th power of the distance). At each of 600 steps, every point moves one fixed small step in the direction of its total push, and a coordinate that would leave the cube is set back to the wall. It is a small version of one of the searches behind my [packing-records](https://github.com/TheBenMeadows/packing-records) repository (Riesz-energy relaxation from random starts).
+Every pair of points pushes apart with a force that grows very fast as they get close (the inverse 13th power of the distance). At each of 600 steps, every point moves one fixed small step in the direction of its total push, and a coordinate that would leave the cube is set back to the wall. It is a small version of one of the searches behind packing-records ([[Riesz-energy relaxation::a search that treats the points as charges that repel each other and lets them drift until they settle]] from random starts).
 
 I ran it from 300 random starts. In 72 of them the nine points ended within 0.01 of the corners and the centre of the cube, with the closest two between 0.865 and 0.866 apart (the search stops a little short of the exact arrangement). The other 228 stopped at arrangements where the closest two points are nearer, about 0.72 apart in the typical run. The figure runs starts 12, 13 and 14 of that list, which end at 0.720, 0.707 and 0.866.
 
@@ -23,12 +25,12 @@ I do not need a proof to see that the 228 runs fell short. One better run shows 
 
 ## The records
 
-That is the position every record in packing-records is in. As of version 1.7 it holds 7,634 record files, one for each table row it covers. Each is an arrangement (points on a sphere, balls in a ball, spheres in a cube, lines, subspaces) or a code, each came out of a numerical search (some started from an arrangement already posted for that row or a nearby one), and each beat the entry that one of eleven public record tables listed when it was checked. Four things can be on record about a file:
+That is the position every record in packing-records is in. As of version 1.7 it holds 7,634 record files, one for each table row it covers. Each is an arrangement (points on a sphere, balls in a ball, spheres in a cube, lines, [[subspaces::lines, planes and their higher-dimensional versions, all passing through one point]]) or a [[code::an error-correcting code, a set of codewords chosen so that any two of them differ in many places]], each came out of a [[numerical search::a program that starts from some arrangement and keeps nudging it to improve it, working in ordinary decimal numbers]] (some started from an arrangement already posted for that row or a nearby one), and each beat the entry that one of eleven public [[record tables::lists, each kept by one person or group, of the best known answer for every size of a problem]] listed when it was checked. Four things can be on record about a file:
 
 1) The search found it.
 2) The checker in the repository recomputes its value and compares it with a saved copy of the table.
-3) The table's keeper lists it (or the keeper's test server accepted it), or has not listed it yet, or now lists something equal or better.
-4) For some of them, [[Lean::a proof assistant, a program that checks every step of a proof written in its language]] has checked a certificate that an arrangement or code with that value exists.
+3) The table's [[keeper::the person who maintains a record table and decides what goes on it]] lists it (or the keeper's test server accepted it), or has not listed it yet, or now lists something equal or better.
+4) For some of them, Lean has checked a [[certificate::a Lean file that states the value an arrangement reaches and proves that statement from its coordinates]] that an arrangement or code with that value exists.
 
 None of these rules out a better arrangement. For nine points in a cube, something does.
 
@@ -45,6 +47,15 @@ J. Schaer proved in [1966](https://www.cambridge.org/core/journals/canadian-math
 
 ## The proof
 
-I had this checked in Lean. The theorem is `isUniqueMaxMinDist_nine` in [Cube9Unique.lean](https://github.com/TheBenMeadows/packing-records/blob/main/lean/Packing/Cube9Unique.lean). It states that nine points in the unit cube that are all at least √3/2 apart are the centre and the eight corners, and its proof follows the six steps above.
+I had this checked in Lean. The theorem is `isUniqueMaxMinDist_nine` in [Cube9Unique.lean](https://github.com/TheBenMeadows/packing-records/blob/main/lean/Packing/Cube9Unique.lean). It states that nine points in the [[unit cube::a cube with sides of length 1]] that are all at least √3/2 apart are the centre and the eight corners, and its proof follows the six steps above.
 
 The repository has proofs of this kind for 2, 3, 4, 5, 6, 8, 9 and 10 points in a cube. For 10 points Lean has the best distance, 3/4, and does not yet say whether only one arrangement reaches it.
+
+## References
+
+1) J. Schaer, "On the densest packing of spheres in a cube", Canadian Mathematical Bulletin 9 (1966), pages 265 to 270: [the paper](https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/on-the-densest-packing-of-spheres-in-a-cube/C26EE16A299209D61DE00D8A621AA3B5). It covers 2, 3, 4, 8 and 9 points. Packing equal spheres in a cube and spreading points in a cube are the same problem.
+2) J. Schaer, "The densest packing of ten congruent spheres in a cube", in Intuitive Geometry (Szeged, 1991), North-Holland, 1994, pages 403 to 424.
+3) Wikipedia, [Sphere packing in a cube](https://en.wikipedia.org/wiki/Sphere_packing_in_a_cube), for which cases are proved and which are only the best known.
+4) Eckard Specht's Packomania table of [spheres in a cube](https://packomania.com/scu/scu.html), the record table for this problem, with pictures and coordinates for each number of spheres.
+5) [packing-records](https://github.com/TheBenMeadows/packing-records), the repository, and [its Lean README](https://github.com/TheBenMeadows/packing-records/blob/main/lean/README.md), which lists every theorem and what each certificate does and does not show.
+6) [Lean](https://lean-lang.org), the proof assistant.
