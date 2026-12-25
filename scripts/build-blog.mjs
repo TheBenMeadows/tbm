@@ -728,6 +728,7 @@ const posts = files.map((file) => {
     const slug = file.replace(/\.md$/, "");
     if (meta.figure !== undefined) {
         if (!/^[a-z0-9][a-z0-9-]*$/.test(meta.figure)) throw new Error(`build-blog: ${file} figure must be a bare name like "figure"`);
+        if (!meta.image) throw new Error(`build-blog: ${file} sets figure: but has no image:, which is what readers without scripts see in its place`);
         for (const ext of ["js", "css"]) {
             if (!existsSync(join(ROOT, "blog", "media", slug, `${meta.figure}.${ext}`)))
                 throw new Error(`build-blog: ${file} figure: blog/media/${slug}/${meta.figure}.${ext} not found`);
