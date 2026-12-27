@@ -2,6 +2,42 @@
   "_comment": "Written by scripts/fetch-news.mjs (daily, .github/workflows/news-refresh.yml). Do not edit by hand: hand-written entries, the skip and hide lists and text overrides live in news/entries.json.",
   "releases": [
     {
+      "repo": "TheBenMeadows/packing-records",
+      "tag": "v1.8.0",
+      "name": "packing-records 1.8.0",
+      "date": "2026-12-26",
+      "published": "2026-12-26T19:51:40Z",
+      "url": "https://github.com/TheBenMeadows/packing-records/releases/tag/v1.8.0",
+      "notes": "Version 1.8 adds the Grassmannian files emailed to Henry Cohn from 2026-12-04 to 2026-12-26 that beat the version 1.7 file for their cell. The data set goes from 7,634 to 7,643 files.\n\n- Grassmannian packings: 751 of the 1,666 files replaced (gain over the version 1.7 file 4.9e-9 to 6.3e-3, median 4.3e-4) and 9 new cells (7-1-19, 7-1-37, 7-1-49, 8-1-25, 8-1-46, 8-1-57, 9-1-36, 9-1-54 and 9-2-27). Each is checked against the table as read just before the email that carried it, one of 12 reads from 2026-12-04 to 2026-12-26 (margin 2.5e-9 to 4.5e-3, median 2.3e-4).\n- Starts: 515 random starts, 171 further finishing runs of our listed file, 66 from our own packing for a neighbouring cell (one subspace added or removed) or local search on an earlier file of ours, 8 Newton steps on our earlier file. None started from coordinates posted on the table or published by another contributor.\n- Status of all 1,675 Grassmannian rows on the table as read 2026-12-26 15:15 UTC: 185 accepted, 564 pending, 926 not listed (the table lists a higher value from another contributor).\n- Lean (`lean/`, not in the Zenodo archive): the certificates of the 760 changed Grassmannian cells do not cover the new fil"
+    },
+    {
+      "repo": "TheBenMeadows/packing-records",
+      "tag": "v1.9.0",
+      "name": "packing-records 1.9.0",
+      "date": "2026-12-26",
+      "published": "2026-12-26T22:14:45Z",
+      "url": "https://github.com/TheBenMeadows/packing-records/releases/tag/v1.9.0",
+      "notes": "Version 1.9 adds the files for the tables other than Grassmannian that went to their keepers after version 1.7. The data set goes from 7,643 to 7,673 files; the Grassmannian folder is unchanged from version 1.8.\n\n- hsp4 (equal balls in the 4-D ball): 52 files emailed to Eckard Specht on 2026-12-26, each checked against the table as read on 2026-12-26 (margin over the radius for N and every larger N 1.0e-7 to 6.6e-5), against a sequential-LP polish of the file posted for N (margin at least 1.0e-7) and against the Moki & Julio collection at commit a9e7a23b6ca2 (margin at least 1e-7). 43 started from the packing posted for that N, 6 from a packing for N - 1 or N + 1, 3 from our own earlier file; the email states the start of each and `cells.csv` records it. 10 more files emailed on 2026-11-27 are finishing runs of our own files and replace them.\n- scu (equal spheres in a cube): 146 files emailed on 2026-11-27 replace our earlier files (134 finishing runs of our listed file, 12 from our file for a larger N with centres removed).\n- Game of Sloanes: 6x38, 7x24 and 7x29 replaced and 7x31 added, the files of pull request #20 on gnikylime/GameofSloanes.\n- Codes: 9 unrestricted or mixed code"
+    },
+    {
+      "repo": "TheBenMeadows/packing-records",
+      "tag": "v1.9.1",
+      "name": "packing-records 1.9.1",
+      "date": "2026-12-26",
+      "published": "2026-12-26T22:54:25Z",
+      "url": "https://github.com/TheBenMeadows/packing-records/releases/tag/v1.9.1",
+      "notes": "Version 1.9.1 replaces 19 Grassmannian files with better files from a further search round. No cell is added and the other tables are unchanged; the data set stays at 7,673 files.\n\n- Grassmannian packings: 7-3-32, 7-3-39, 8-3-81, 8-4-99, 9-2-77, 9-2-85, 9-4-82, 9-4-95, 9-4-97, 9-4-100, 10-2-57, 10-3-92, 10-3-100, 10-4-87, 10-4-96, 10-4-99, 11-2-56, 11-4-73 and 11-4-81 replaced (16 version 1.8 files, 2 version 1.7 files, 1 version 1.5 file; gain 5.9e-5 to 1.3e-3, median 5.3e-4). Each is checked against the table as read on 2026-12-26 at 22:17 UTC (margin 5.9e-5 to 1.7e-3, median 6.3e-4; `tables/cohn_grassmannian_2026-12-26T2217Z.tsv`).\n- Starts: 18 seeded random starts and, for 10-2-57, a seeded search route that reads no input coordinates. None started from coordinates posted on the table or published by another contributor.\n- Not added: 12-4-93, whose file is orthonormal only to within 7.7e-16 (the checker requires 1e-20).\n- Status of all 1,675 Grassmannian rows on the table as read 2026-12-26 22:17 UTC: 654 accepted, 79 pending, 942 not listed. The 19 replaced rows are pending.\n- Lean (`lean/`, not in the Zenodo archive): 6,610 of the 7,575 cells in scope match their certificates"
+    },
+    {
+      "repo": "mdws-org/squint",
+      "tag": "v1.1.0",
+      "name": "Squint 1.1.0",
+      "date": "2026-12-26",
+      "published": "2026-12-26T19:26:07Z",
+      "url": "https://github.com/mdws-org/squint/releases/tag/v1.1.0",
+      "notes": "Squint 1.1.0 adds a Shortcuts action and fixes two HDR bugs.\n\n## New\n\n- **Shortcuts action.** \"Shrink Images\" takes pictures and PDFs and a treatment, and passes the results on. The files it is given are not changed. It offers the six treatments and the recipes the window lists.\n- **Recipes menu.** Import Recipe…, Show Recipes Folder and Remove Recipe. The Mac App Store edition reads recipes too, from a folder inside its own container. It accepts the recipes that replace a file in place.\n- **Packages for the command line on Linux.** A `.deb` for Debian 12 and Ubuntu 22.04 or later is attached to this release, and `brew install mdws-org/tap/squint-cli` installs it with Homebrew on Linux.\n\n## Fixed\n\n- **Shrink to a Quality Target on an HDR JPEG met a lower score than it reported.** The search measured the picture without its gain map, and the system's JPEG encoder writes a different picture beside a map, so the file written scored 0.2 to 2.5 points under the target on the pictures measured. Each trial encode now carries the map and the one chosen is the file written. So an HDR JPEG comes out about 6% larger than in 1.0.0. AVIF was not affected.\n- **Remove Location Data could lower th"
+    },
+    {
       "repo": "mdws-org/squint",
       "tag": "v1.0.0",
       "name": "Squint 1.0.0",
@@ -615,6 +651,30 @@
     }
   ],
   "zenodo": [
+    {
+      "concept": "23906181",
+      "title": "packing-records: candidate improvements to record tables for packing, codes, energy and Thomson problems",
+      "version": "1.8.0",
+      "type": "dataset",
+      "date": "2026-12-26",
+      "url": "https://doi.org/10.5281/zenodo.25666626"
+    },
+    {
+      "concept": "23906181",
+      "title": "packing-records: candidate improvements to record tables for packing, codes, energy and Thomson problems",
+      "version": "1.9.0",
+      "type": "dataset",
+      "date": "2026-12-26",
+      "url": "https://doi.org/10.5281/zenodo.25669260"
+    },
+    {
+      "concept": "23906181",
+      "title": "packing-records: candidate improvements to record tables for packing, codes, energy and Thomson problems",
+      "version": "1.9.1",
+      "type": "dataset",
+      "date": "2026-12-26",
+      "url": "https://doi.org/10.5281/zenodo.25670189"
+    },
     {
       "concept": "25542017",
       "title": "Decipherment of fourteen exercises from a Czechoslovak cryptanalysis course, c. 1951-52 (HCPortal 696, 725-728, 770-772, 847-852): turning grilles, Portax and progressive Vigenère",
