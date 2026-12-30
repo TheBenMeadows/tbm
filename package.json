@@ -18,7 +18,8 @@
     "build:experiments": "node scripts/build-experiments-css.mjs",
     "build:blog": "node scripts/build-blog.mjs",
     "fetch:news": "node scripts/fetch-news.mjs",
-    "test": "node --test scripts/test/"
+    "test": "node --test scripts/test/",
+    "check:cube9": "node scripts/check-cube9.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",

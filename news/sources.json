@@ -3,6 +3,69 @@
   "releases": [
     {
       "repo": "mdws-org/squint",
+      "tag": "v1.0.0",
+      "name": "Squint 1.0.0",
+      "date": "2026-12-24",
+      "published": "2026-12-24T04:59:49Z",
+      "url": "https://github.com/mdws-org/squint/releases/tag/v1.0.0",
+      "notes": "Squint 1.0 fixes the recipe file format and the command line for every 1.x release. [docs/COMPATIBILITY.md](https://github.com/mdws-org/squint/blob/main/docs/COMPATIBILITY.md) says what is promised and what is not. The application works as it did in 0.10.1.\n\n## Changed on the command line\n\nThese can break a script written for 0.10. Each is refused with exit code 2 and one line naming the flag, before the image is opened.\n\n- A value outside a flag's range is refused, where it used to be clamped, ignored or fail later. The ranges are the recipe file's: `--target` 30 to 100, `--quality` 1 to 100, `--probes` 1 or more, `--png-quality` -1 to 100, `--max-dimension` 16 to 65535. For no size cap leave `--max-dimension` out (0 is refused); for a lossless PNG use `--png-quality -1` (other negative numbers are refused).\n- A flag given twice is refused. The last one used to win.\n- A flag the mode has no use for is refused, where it used to be ignored: `--target` and `--probes` outside quality mode, `--quality` in quality mode, and every encoding flag with `--mode strip`.\n\n## Added\n\n- `squint --help` and `squint --version`.\n"
+    },
+    {
+      "repo": "mdws-org/squint",
+      "tag": "v0.10.0",
+      "name": "Squint 0.10.0",
+      "date": "2026-12-23",
+      "published": "2026-12-23T14:11:25Z",
+      "url": "https://github.com/mdws-org/squint/releases/tag/v0.10.0",
+      "notes": "Convert to AVIF keeps HDR, 16-bit PNGs stay 16-bit, recipes, JPEG 2000 pictures inside PDFs, and a command line for Linux and Windows.\n\nHDR in AVIF. Convert to AVIF keeps an iPhone photograph's HDR gain map, as Shrink already did for JPEG. When the gain map cannot be carried, the picture is converted without it and reported as \"HDR removed\". Shrink for Email and Shrink for Social still drop HDR.\n\n16-bit PNG. A 16-bit PNG stays 16-bit and is always written losslessly. Earlier versions quantized it to an eight-bit palette in Shrink and Shrink to a Quality Target.\n\nRecipes. A recipe is a treatment with a name: a mode, a format and their numbers, in a text file of `key = value` lines. Shrink for Email and Shrink for Social are the two built in. Put your own in `~/Library/Application Support/Squint/Recipes/` and the window lists them after the six built-in treatments; the command line takes `--recipe`. The format is in `docs/recipes.md`.\n\nJPEG 2000 inside PDFs. Shrink and Shrink to a Quality Target re-encode a JPEG 2000 picture inside a PDF as a JPEG when it is plain: eight bits a channel, sRGB or grey, with no palette, alpha or embedded profile. Any other JPEG 2000 picture is left as i"
+    },
+    {
+      "repo": "mdws-org/squint",
+      "tag": "v0.10.1",
+      "name": "Squint 0.10.1",
+      "date": "2026-12-23",
+      "published": "2026-12-23T22:52:27Z",
+      "url": "https://github.com/mdws-org/squint/releases/tag/v0.10.1",
+      "notes": "## Changed\n\n- SVG files are drawn with resvg 0.51. Text is drawn the same as before. Blurs and drop shadows can differ slightly: in a test picture the largest difference was 15 levels out of 255 in the blurred areas.\n\n## Not in this release\n\n- No change to HDR handling. Remove Location Data in 0.10.0 was checked on iPhone HEIC photos, including one edited in Photos, and on ProRAW files: the HDR of each was unchanged afterwards.\n\n## Under the hood\n\n- Fuzz targets for the recipe validator and the JPEG 2000 picture path in PDFs.\n"
+    },
+    {
+      "repo": "mdws-org/freewallet-desktop",
+      "tag": "v2.2.1",
+      "name": "FreeWallet 2.2.1",
+      "date": "2026-12-22",
+      "published": "2026-12-22T14:21:44Z",
+      "url": "https://github.com/mdws-org/freewallet-desktop/releases/tag/v2.2.1",
+      "notes": "\n- Unlocking the wallet no longer freezes the window for a second or more. The password check now uses the runtime's native PBKDF2 and gives the same result as before, so every existing wallet and backup file opens unchanged.\n- New wallets, password changes and backup files use 600,000 PBKDF2 rounds, up from 310,000. An existing wallet is re-saved at 600,000 the next time its password unlocks it; the new record is checked before it replaces the old one. Version 2.2.0 can still open a wallet written at 600,000 rounds, more slowly.\n\n"
+    },
+    {
+      "repo": "mdws-org/freewallet-desktop",
+      "tag": "v2.2.0",
+      "name": "FreeWallet 2.2.0",
+      "date": "2026-12-21",
+      "published": "2026-12-21T22:30:22Z",
+      "url": "https://github.com/mdws-org/freewallet-desktop/releases/tag/v2.2.0",
+      "notes": "\n- Reducing an asset description to text no longer fetches images named in it. The description was parsed into a detached element, which still loads an `<img>`.\n- A `https://youtube.com/embed/` video (without `www`) plays; the frame policy listed only `www.youtube.com`, so it was blocked.\n- The Automatic Donation System is off by default, and the agreement dialog at first start is gone. A wallet donates only after a setting other than Disabled is chosen in Settings, Preferences. An install that was on the old default (Enabled, never changed) stops donating; a percentage setting chosen earlier is kept.\n- Merged upstream FreeWallet 2.1.0 (jdogresorg/freewallet-desktop `662b09c`): Taproot addresses and sends, bitcoinjs-lib 6.1.8, text-only tooltips, hardware wallet, DEX, MPMA and dispenser fixes, SoChain v3 balance lookups. Upstream's own entry is under Upstream releases below.\n\n"
+    },
+    {
+      "repo": "mdws-org/wowlet",
+      "tag": "v5.1.5-mdws.1",
+      "name": "wowlet 5.1.5-mdws.1",
+      "date": "2026-12-21",
+      "published": "2026-12-21T20:33:34Z",
+      "url": "https://github.com/mdws-org/wowlet/releases/tag/v5.1.5-mdws.1",
+      "notes": "wowlet 5.1.5 for macOS on Apple Silicon, built by CI from `08f9e04e`. The dmg is signed with a Developer ID (Benjamin Meadows, team CY9SLX2KFM) and notarized by Apple, so Gatekeeper opens it without a warning. Drag the app to your Applications folder before you open it.\n\nThis release brings the fork up to upstream wowlet 5.1.5. Upstream's changes from 5.1.0 to 5.1.5 are listed at https://github.com/wownero/wowlet/releases.\n\nChanges in this fork since v5.0.3-mdws.1:\n\n- The seed recovery dialog (find a missing word) tries the Wownero polyseed coin ID and then the Monero one, so it finds seeds made by wowlet up to 5.1.5 as well as seeds from official Wownero tools (#13).\n- Pending transactions are re-relayed according to the multi-broadcast setting.\n- In-app issue reports go to this fork.\n- The wallet connects on a Mac with no local node. On macOS 27 a port check reported closed ports as open, so the bundled Tor never started (#14; the same fault Feather fixed in feather-wallet/feather#336).\n\nStill different from upstream: wowlet and Feather Wallet run together (own instance lock, Tor port 19460), and new polyseed wallets use the Wownero coin ID.\n\nSHA-256 of `wowlet-5.1.5-arm64.dmg`: "
+    },
+    {
+      "repo": "TheBenMeadows/tbm",
+      "tag": "2026.12.15",
+      "name": "2026.12.15",
+      "date": "2026-12-15",
+      "published": "2026-12-15T04:42:26Z",
+      "url": "https://github.com/TheBenMeadows/tbm/releases/tag/2026.12.15",
+      "notes": "Arweave `FoCwB0-NjDtWlX6k6ogTjerZP8P5hZTqGE3DJsZChOM` — `ar://thebenmeadows`\nManifest sha256 `73f08c513207e65845a33d94ac88f3412a32faf6dcb0cd964cb9397f4f04ed70`, signed to Nostr and anchored with OpenTimestamps.\n\nThe continuous mirrors (Cloudflare, Netlify, onion, i2p) already track `main`; this release is what the pinned surfaces — Arweave, IPNS, and the Nostr nsite — now serve.\n\nAssets:\n\n`tbm-2026.12.15.zim` is the whole site as a single offline archive: open it in [Kiwix](https://kiwix.org/) with no network at all.\n\n`tbm-2026.12.15.bundle` is the full git history in one file: `git clone tbm-2026.12.15.bundle tbm`.\n\n`tbm-2026.12.15.torrent` is trackerless with an HTTP webseed, so the swarm stays reachable if this origin does not.\n\n`tbm-2026.12.15-manifest.json` and `tbm-2026.12.15-manifest.json.ots` verify the Bitcoin anchor on their own: put both in one directory and run `ots verify tbm-2026.12.15-manifest.json.ots`.\n\n`tbm-2026.12.15-SHA256SUMS.txt` covers every asset above. Download them into one directory and run `shasum -a 256 -c tbm-2026.12.15-SHA256SUMS.txt`. It does not cover the Source code (zip/tar.gz) links, which GitHub regenerates on demand."
+    },
+    {
+      "repo": "mdws-org/squint",
       "tag": "v0.9.11",
       "name": "Squint 0.9.11",
       "date": "2026-12-08",
@@ -553,6 +616,38 @@
   ],
   "zenodo": [
     {
+      "concept": "25542017",
+      "title": "Decipherment of fourteen exercises from a Czechoslovak cryptanalysis course, c. 1951-52 (HCPortal 696, 725-728, 770-772, 847-852): turning grilles, Portax and progressive Vigenère",
+      "version": "1.0",
+      "type": "dataset",
+      "date": "2026-12-22",
+      "url": "https://doi.org/10.5281/zenodo.25542018"
+    },
+    {
+      "concept": "25542027",
+      "title": "Cipher postcards to Hermann Rech, 1913-1916 (Pfälzer Musikantenland-Museum inv. 1984-1195 and 1984-1049; cyphersolver catalogue 11875): transcription, key and decipherment",
+      "version": "1.0",
+      "type": "dataset",
+      "date": "2026-12-22",
+      "url": "https://doi.org/10.5281/zenodo.25542028"
+    },
+    {
+      "concept": "25543110",
+      "title": "Decipherment of a printed cipher New Year's greeting to Landgrave Karl of Hesse-Kassel (Hessisches Staatsarchiv Marburg 4 d Nr. 1220, image 0015; HCPortal 520)",
+      "version": "1.0",
+      "type": "dataset",
+      "date": "2026-12-22",
+      "url": "https://doi.org/10.5281/zenodo.25543111"
+    },
+    {
+      "concept": "24449094",
+      "title": "Calibrating Auditors of Code-Review Claims, and Auditing Their Labels",
+      "version": "1.1",
+      "type": "publication",
+      "date": "2026-12-18",
+      "url": "https://doi.org/10.5281/zenodo.25394212"
+    },
+    {
       "concept": "23906181",
       "title": "packing-records: candidate improvements to record tables for packing, codes, energy and Thomson problems",
       "version": "1.7.0",
@@ -729,6 +824,94 @@
   ],
   "outside": {
     "pulls": [
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1460,
+        "title": "[claim] constant-weight-codes: A(26,6,11) >= 12741 (table 12724)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1460",
+        "date": "2026-12-16",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1366,
+        "title": "[claim] brouwer-mixed-binary-ternary-codes: N(10,4,5) >= 244 (table 235)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1366",
+        "date": "2026-12-14",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1425,
+        "title": "[claim] constant-weight-codes: A(26,6,11) >= 12726 (table 12724)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1425",
+        "date": "2026-12-14",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1438,
+        "title": "[claim] brouwer-qary-unrestricted-a3-a4-a5: A3(12,5) >= 756 (table 729)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1438",
+        "date": "2026-12-14",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1449,
+        "title": "[claim] constant-weight-codes: A(27,8,12) >= 3401 (table 3399)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1449",
+        "date": "2026-12-14",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1139,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (3, 49) coherence 0.8014002929, below the leaderboard's 0.80155093",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1139",
+        "date": "2026-12-13",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1149,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (7, 30) coherence 0.3452270454, below the leaderboard's 0.34639121",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1149",
+        "date": "2026-12-13",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1150,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (4, 29) coherence 0.5773298206, below the leaderboard's 0.57733882",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1150",
+        "date": "2026-12-13",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1347,
+        "title": "[claim] constant-weight-codes: A(27,8,12) >= 3400 (table 3393)",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1347",
+        "date": "2026-12-13",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1140,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (7, 25) coherence 0.3320683283, below the leaderboard's 0.33247138",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1140",
+        "date": "2026-12-12",
+        "accepted": true
+      },
+      {
+        "repo": "elder-plinius/V3R1T4S",
+        "number": 1142,
+        "title": "[claim] game-of-sloanes-complex-line-packings: (7, 19) coherence 0.3088364002, below the leaderboard's 0.30884718",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1142",
+        "date": "2026-12-12",
+        "accepted": true
+      },
       {
         "repo": "elder-plinius/V3R1T4S",
         "number": 1135,
@@ -1204,6 +1387,14 @@
     ],
     "issues": [
       {
+        "repo": "vojtaholik/good-css",
+        "number": 7,
+        "title": "Proposal: `align-content` on a block container for vertical centering",
+        "url": "https://github.com/vojtaholik/good-css/issues/7",
+        "date": "2026-12-12",
+        "fixed": true
+      },
+      {
         "repo": "LadybirdBrowser/ladybird",
         "number": 15868,
         "title": "Second line beside a float drops below it when the free width is less than a space wider than the word",
@@ -1502,6 +1693,88 @@
     ]
   },
   "siteWeeks": [
+    {
+      "repo": "TheBenMeadows/benjaminmeadows.com",
+      "week": "2026-12-14",
+      "date": "2026-12-19",
+      "pulls": [
+        24
+      ],
+      "announce": false,
+      "title": "",
+      "summary": ""
+    },
+    {
+      "repo": "mdws-org/abx-explorer",
+      "week": "2026-12-14",
+      "date": "2026-12-15",
+      "pulls": [
+        39
+      ],
+      "announce": true,
+      "title": "Search matches now highlighted",
+      "summary": "Typing in the Directory or Files search now highlights each matching word in the results, in both light and dark themes, without shifting the layout."
+    },
+    {
+      "repo": "mdws-org/everybadge",
+      "week": "2026-12-14",
+      "date": "2026-12-20",
+      "pulls": [
+        37,
+        36,
+        35,
+        34,
+        33
+      ],
+      "announce": true,
+      "title": "Home page opens on the most-minted badges",
+      "summary": "The home grid now starts with the 600 most-minted POAP events instead of newest test drops, with newest first still available in the sort menu."
+    },
+    {
+      "repo": "mdws-org/abx-explorer",
+      "week": "2026-12-07",
+      "date": "2026-12-08",
+      "pulls": [
+        38,
+        37,
+        36,
+        35,
+        34,
+        33,
+        32,
+        31,
+        30,
+        29,
+        28
+      ],
+      "announce": true,
+      "title": "Libraries view and collection library links added",
+      "summary": "The Files section now lists every registry library with the stored file holding it, and each collection's detail view links its libraries to those files."
+    },
+    {
+      "repo": "mdws-org/everybadge",
+      "week": "2026-12-07",
+      "date": "2026-12-13",
+      "pulls": [
+        32,
+        31
+      ],
+      "announce": true,
+      "title": "Small AVIF copies added to Mirror it",
+      "summary": "The Mirror it section now lists an IPFS root of 128 pixel AVIF copies of all 181,510 badges, about 0.55 GB, offered as a convenience alongside the archive."
+    },
+    {
+      "repo": "mdws-org/orthodoxprayers",
+      "week": "2026-12-07",
+      "date": "2026-12-12",
+      "pulls": [
+        72,
+        71
+      ],
+      "announce": false,
+      "title": "",
+      "summary": ""
+    },
     {
       "repo": "TheBenMeadows/benjaminmeadows.com",
       "week": "2026-11-30",
