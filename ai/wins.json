@@ -59,7 +59,8 @@
                 { "label": "the 5-D table", "url": "https://packomania.com/hsp5/hsp5.html" },
                 { "label": "the 6-D table", "url": "https://packomania.com/hsp6/hsp6.html" },
                 { "label": "packing-records data set", "url": "https://doi.org/10.5281/zenodo.23906181" },
-                { "label": "packing-records repository", "url": "https://github.com/TheBenMeadows/packing-records" }
+                { "label": "packing-records repository", "url": "https://github.com/TheBenMeadows/packing-records" },
+                { "label": "note on aiXiv", "url": "https://aixiv.online/abs/2612.13237" }
             ]
         },
         {
@@ -152,7 +153,8 @@
             "links": [
                 { "label": "the table", "url": "https://spherical-codes.org" },
                 { "label": "packing-records 1.6.0", "url": "https://doi.org/10.5281/zenodo.24386804" },
-                { "label": "packing-records repository", "url": "https://github.com/TheBenMeadows/packing-records" }
+                { "label": "packing-records repository", "url": "https://github.com/TheBenMeadows/packing-records" },
+                { "label": "note on aiXiv", "url": "https://aixiv.online/abs/2612.13237" }
             ]
         },
         {
@@ -167,7 +169,8 @@
                 { "label": "the table", "url": "https://cohn.mit.edu/grassmannian/" },
                 { "label": "packing-records data set", "url": "https://doi.org/10.5281/zenodo.23906181" },
                 { "label": "packing-records 1.9.1", "url": "https://doi.org/10.5281/zenodo.25670189" },
-                { "label": "packing-records repository", "url": "https://github.com/TheBenMeadows/packing-records" }
+                { "label": "packing-records repository", "url": "https://github.com/TheBenMeadows/packing-records" },
+                { "label": "note on aiXiv", "url": "https://aixiv.online/abs/2612.13237" }
             ]
         },
         {
@@ -180,7 +183,8 @@
             "links": [
                 { "label": "the table", "url": "https://cohn.mit.edu/harmonic-energy/" },
                 { "label": "packing-records data set", "url": "https://doi.org/10.5281/zenodo.23906181" },
-                { "label": "packing-records repository", "url": "https://github.com/TheBenMeadows/packing-records" }
+                { "label": "packing-records repository", "url": "https://github.com/TheBenMeadows/packing-records" },
+                { "label": "note on aiXiv", "url": "https://aixiv.online/abs/2612.13237" }
             ]
         },
         {
