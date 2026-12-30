@@ -48,9 +48,9 @@ In the business world, I have had a successful career, mostly in the constructio
 
 ---
 
-**Async Art "Forever Supper" Expansion Pack**: "Neon Dream" - May 2023 - [Async Art](https://x.com/AsyncArt/status/1663625726443003908) invited me to create an official expansion pack for "Forever Supper", their collaborative programmable artwork, in conjunction with InPeak. Getting to add a layer to a piece like that was a big deal for me. 🙏
+**Async Art "Forever Supper" Expansion Pack**: "Neon Dreams" - May 2023 - [Async Art](https://x.com/AsyncArt/status/1663625726443003908) invited me to create an official expansion pack for "Forever Supper", their collaborative programmable artwork, in conjunction with InPeak. Getting to add a layer to a piece like that was a big deal for me. 🙏
 
-![Neon Dream, the Forever Supper expansion pack](/blog/media/podcasts-public-speaking/async-art-forever-supper.webp)
+![Neon Dreams, the Forever Supper expansion pack](/blog/media/podcasts-public-speaking/async-art-forever-supper.webp)
 
 ---
 
