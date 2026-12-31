@@ -9,7 +9,9 @@
   <p><a href="https://github.com/TheBenMeadows/tbm/releases/latest">
     <img alt="Last release" src="https://img.shields.io/github/release-date/TheBenMeadows/tbm?label=last%20release"></a>
   <a href="https://github.com/TheBenMeadows/tbm/compare/main">
-    <img alt="Commits since last release" src="https://img.shields.io/github/commits-since/TheBenMeadows/tbm/latest?label=commits%20since"></a></p>
+    <img alt="Commits since last release" src="https://img.shields.io/github/commits-since/TheBenMeadows/tbm/latest?label=commits%20since"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/TheBenMeadows/tbm">
+    <img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/TheBenMeadows/tbm/badge"></a></p>
 </div>
 
 # thebenmeadows.com
