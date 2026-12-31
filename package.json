@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
-    "marked": "^16.4.2",
+    "marked": "^18.4.4",
     "playwright-core": "^1.64.1",
     "tailwindcss": "^4.3.3"
   },
