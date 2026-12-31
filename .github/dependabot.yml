@@ -1,0 +1,20 @@
+# Weekly update pull requests for the site's npm lockfile, the news-refresh tool's
+# lockfile, and the pinned actions in .github/workflows/. Dependabot waits 7 days
+# after a release before it proposes it; security updates are not delayed.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /tools/news-refresh
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
