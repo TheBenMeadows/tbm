@@ -3,6 +3,33 @@
   "releases": [
     {
       "repo": "TheBenMeadows/packing-records",
+      "tag": "v1.14.0",
+      "name": "packing-records 1.14.0",
+      "date": "2027-01-01",
+      "published": "2027-01-01T05:32:00Z",
+      "url": "https://github.com/TheBenMeadows/packing-records/releases/tag/v1.14.0",
+      "notes": "Version 1.14 replaces 15 Grassmannian files with better files and sets the status of every Grassmannian row from a new read of the table. The data set still holds 7678 files; no other table changes.\n\n- Grassmannian packings: 7-1-89, 7-2-65, 8-3-64, 8-3-67, 8-3-80, 9-4-88, 10-2-74, 10-3-70, 10-3-74, 10-4-51, 10-4-79, 10-4-80, 10-4-97, 12-4-67 and 12-4-72. Each replacement beats the file it replaces (a version 1.8 file for 6 cells, a version 1.12 file for 6 cells, the version 1.7 file for 7-2-65, the version 1.11 file for 10-3-74 and the version 1.13 file for 12-4-72) by 2.6e-8 to 1.2e-3, median 8.6e-5. Each file is checked against the table as read on 2027-01-01 at 00:35 UTC (margin 2.6e-8 to 2.6e-4, median 7.0e-5, snapshot `tables/cohn_grassmannian_2027-01-01T0035Z.tsv`).\n- Starts: 1 from seeded random starts of the compiled stage 1 `fast1.c` (through `fast_search.py`) polished with `finish2` (8-3-80); 4 from seeded random starts of `lse_search.py` screened by successive halving (`screen_search.py`) run on Kaggle in rounds grass-lr2 and r26k, polished with `finish2` (7-2-65, 8-3-67, 9-4-88 and 10-2-74); 3 from seeded random starts of `lse_search.py` screened by successive halving ("
+    },
+    {
+      "repo": "mdws-org/prayers",
+      "tag": "v0.1.0",
+      "name": "prayers 0.1.0",
+      "date": "2027-01-01",
+      "published": "2027-01-01T15:36:02Z",
+      "url": "https://github.com/mdws-org/prayers/releases/tag/v0.1.0",
+      "notes": "First release.\n\n`prayers` is the Orthodox prayer book of https://orthodoxprayers.net in the terminal: morning and evening prayers with their rules, Compline, the Hours, the Three Canons, the prayers before and after Communion, the Typika, prayers at the table, and the whole Psalter, with the kathisma appointed for the day.\n\nIn a terminal with the Kitty graphics protocol or iTerm2 images (Ghostty, Kitty, WezTerm, iTerm2) each screen is typeset as a picture in EB Garamond, black and red, with drop caps. Elsewhere, and in a pipe, it prints the text.\n\nInstall: `brew install mdws-org/tap/prayers` once the tap formula is merged, or `cargo install --path .` from a checkout.\n"
+    },
+    {
+      "repo": "TheBenMeadows/packing-records",
+      "tag": "v1.13.0",
+      "name": "packing-records 1.13.0",
+      "date": "2026-12-31",
+      "published": "2026-12-31T20:47:36Z",
+      "url": "https://github.com/TheBenMeadows/packing-records/releases/tag/v1.13.0",
+      "notes": "Version 1.13 replaces 46 Grassmannian files with better files and sets the status of every Grassmannian row from a new read of the table. The data set still holds 7678 files; no other table changes.\n\n- Grassmannian packings: 7-2-33, 7-2-59, 7-2-60, 7-2-61, 7-3-37, 8-2-50, 8-2-80, 8-3-78, 8-4-75, 8-4-78, 9-2-31, 9-3-89, 9-3-91, 9-3-93, 9-4-82, 9-4-83, 9-4-90, 9-4-100, 10-2-68, 10-2-69, 10-3-63, 10-3-64, 10-3-73, 10-3-76, 10-4-78, 10-4-94, 10-4-96, 11-2-38, 11-2-80, 11-2-83, 11-3-61, 11-3-62, 11-3-63, 11-4-59, 11-4-62, 11-4-80, 12-3-72, 12-4-64, 12-4-70, 12-4-72, 13-2-41, 13-2-43, 13-2-50, 13-3-91, 15-2-47 and 15-2-48. Each replacement beats the file it replaces (a version 1.8 file for 24 cells, a version 1.12 file for 9 cells, a version 1.7 file for 7 cells, a version 1.11 file for 2 cells, the version 1.10 file for 9-4-82, the version 1.9.1 file for 9-4-100, the version 1.6 file for 11-4-59 and the version 1.5 file for 11-4-62) by 9.4e-7 to 4.0e-3, median 3.0e-4. Each file is checked against the table as read on 2026-12-31 at 16:41 UTC (margin 2.4e-8 to 2.6e-3, median 7.0e-5, snapshot `tables/cohn_grassmannian_2026-12-31T1641Z.tsv`).\n- Starts: 17 from seeded random starts of the co"
+    },
+    {
+      "repo": "TheBenMeadows/packing-records",
       "tag": "v1.12.0",
       "name": "packing-records 1.12.0",
       "date": "2026-12-30",
@@ -687,6 +714,22 @@
     }
   ],
   "zenodo": [
+    {
+      "concept": "23906181",
+      "title": "packing-records: candidate improvements to record tables for packing, codes, energy and Thomson problems",
+      "version": "1.14.0",
+      "type": "dataset",
+      "date": "2027-01-01",
+      "url": "https://doi.org/10.5281/zenodo.25857357"
+    },
+    {
+      "concept": "23906181",
+      "title": "packing-records: candidate improvements to record tables for packing, codes, energy and Thomson problems",
+      "version": "1.13.0",
+      "type": "dataset",
+      "date": "2026-12-31",
+      "url": "https://doi.org/10.5281/zenodo.25842598"
+    },
     {
       "concept": "23906181",
       "title": "packing-records: candidate improvements to record tables for packing, codes, energy and Thomson problems",
